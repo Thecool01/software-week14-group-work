@@ -1,22 +1,22 @@
-# Task #08 - Background-agent task for Issue #2 (design only)
+# Task #08 - Background-agent task for Issue #4 (design only)
 
 > Author: Mark Yeriskin (role C). This is a hypothetical task card: no background agent is run
-> and no paid agent access is used. Issue numbers assume the team creates Issue #1 (better feedback
-> for duration > 120) and Issue #2 (regression test for 121 minutes) as in the practice slides.
+> and no paid agent access is used. Issue numbers assume the team creates Issue #3 (better feedback
+> for duration > 120) and Issue #4 (regression test for 121 minutes) as in the practice slides.
 
 ## 1. Task card (what the agent receives)
 
 ```
-TASK:   Issue #2 - add a regression test for a 121-minute booking request
+TASK:   Issue #4 - add a regression test for a 121-minute booking request
 REPO:   Thecool01/software-week14-group-work   (non-sensitive, fictional data only)
-BASE:   main @ 72fbcd4 (update to the commit where Issue #1 is merged)
+BASE:   main @ 72fbcd4 (update to the commit where Issue #3 is merged)
 BRANCH: agent/issue-2-regression-test   (new branch created by the agent)
 
 GOAL
 Add one focused automated test proving that a 121-minute request:
   - is rejected (not available),
   - returns reasonCode DURATION_LIMIT via checkCommonAvailability(),
-  - shows the improved message from Issue #1 (mentions 121, the 120-minute limit and the allowed range).
+  - shows the improved message from Issue #3 (mentions 121, the 120-minute limit and the allowed range).
 Also keep the boundaries green: 0 minutes -> invalid, 120 minutes -> accepted.
 Prove that the fictional bookings are unchanged after the checks.
 ```
@@ -44,7 +44,7 @@ Prove that the fictional bookings are unchanged after the checks.
 2. The diff (must contain only the allowed new test file).
 3. Full logs of `npm test`, `npm run typecheck`, `npm run lint`, `npm run build` with exit codes.
 4. A run of the new test against the **old** message showing it fails ("red before"), and against the new message showing it passes ("green after").
-5. A draft pull request into `main` with: problem, changed files, test evidence, risks, `Closes #2`, label `tests`.
+5. A draft pull request into `main` with: problem, changed files, test evidence, risks, `Closes #4`, label `tests`.
 
 ## 5. Stop conditions (agent must stop and report, not improvise)
 
@@ -58,16 +58,16 @@ Prove that the fictional bookings are unchanged after the checks.
 1. A human reviewer from the team (not the person who started the agent) opens the draft PR.
 2. Checks the diff: only the new test file, no secrets, no unrelated changes.
 3. Re-runs `npm ci && npm test && npm run typecheck && npm run lint && npm run build` locally.
-4. Confirms "red before / green after" and the acceptance criteria of Issue #2.
+4. Confirms "red before / green after" and the acceptance criteria of Issue #4.
 5. Leaves at least two comments, waits for answers, then **Approve** or **Request changes**.
-6. Only after approval and green checks the PR is merged (branch rules on `main` require 1 approval); Issue #2 closes automatically.
+6. Only after approval and green checks the PR is merged (branch rules on `main` require 1 approval); Issue #4 closes automatically.
 7. The agent never deploys; deployment is not part of this task.
 
 ## 7. Rollback
 
 1. Problem found before merge: close the PR and delete the agent branch; nothing reached `main`.
 2. Problem found after merge: create a branch, `git revert <merge-commit>`, open a revert PR, get one approval, merge. No force push to `main`.
-3. Re-open Issue #2 with a link to the revert PR and the failing evidence.
+3. Re-open Issue #4 with a link to the revert PR and the failing evidence.
 4. Since the agent never deploys, no production rollback is needed.
 
 ## 8. Risks and safeguards
