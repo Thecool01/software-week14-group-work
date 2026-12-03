@@ -1,0 +1,7 @@
+* docs/agent-task                      85fed5e [origin/docs/agent-task] docs: clarify issue references in agent task header
+  fix/duration-feedback                5830401 [origin/fix/duration-feedback] Address review: document reason priority, readable test times (#4)
+  main                                 72fbcd4 [origin/main: behind 8] first commit
+  remotes/origin/HEAD                  -> origin/main
+  remotes/origin/docs/agent-task       85fed5e docs: clarify issue references in agent task header
+  remotes/origin/fix/duration-feedback 5830401 Address review: document reason priority, readable test times (#4)
+  remotes/origin/main                  d9d3cc4 Merge pull request #1 from Thecool01/docs/agent-task

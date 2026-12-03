@@ -1,0 +1,23 @@
+{
+  "pages": 28,
+  "all_pages_visually_inspected": true,
+  "word_open_and_export": "passed",
+  "normal_font": "Times New Roman",
+  "body_font_pt": 12.0,
+  "all_six_command_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "embedded_image_audit": {
+    "embedded_unique_images": 33,
+    "screenshot_files": 33,
+    "missing_screenshots": [],
+    "figures": 25,
+    "zip_integrity": null
+  },
+  "docx_sha256": "689761c731b14eb6be020e873628a487c30c034dce9abde5a80d3c576daa25e6"
+}

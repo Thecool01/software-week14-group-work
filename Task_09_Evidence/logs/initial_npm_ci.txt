@@ -1,0 +1,42 @@
+{
+  "command": "npm ci",
+  "cwd": "C:\\Users\\ishni\\AppData\\Local\\Temp\\SmartCampus_Task09_Verification\\merged",
+  "started_at": "2026-12-03T17:00:19+0500",
+  "duration_seconds": 13.572,
+  "exit_code": 4294963248,
+  "log": "npm_ci.txt"
+}
+
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'jsdom@31.0.0',
+npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm warn EBADENGINE   current: { node: 'v24.13.1', npm: '11.8.0' }
+npm warn EBADENGINE }
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'w3c-xmlserializer@6.0.0',
+npm warn EBADENGINE   required: { node: '^22.22.2 || ^24.15.0 || >=26.0.0' },
+npm warn EBADENGINE   current: { node: 'v24.13.1', npm: '11.8.0' }
+npm warn EBADENGINE }
+npm error code EPERM
+npm error syscall stat
+npm error path C:\Users\ishni\AppData\Local\npm-cache\_cacache\content-v2\sha512\ad\59\2cbec9cd09d27fa2119ceb180fc3237c7a1782c6c88b33c9b1b84fedfe6395a897b03ee3b59a22e94c74224604ca08b7b12f831e00555a82db3b1e6359d9
+npm error errno -4048
+npm error Error: EPERM: operation not permitted, stat 'C:\Users\ishni\AppData\Local\npm-cache\_cacache\content-v2\sha512\ad\59\2cbec9cd09d27fa2119ceb180fc3237c7a1782c6c88b33c9b1b84fedfe6395a897b03ee3b59a22e94c74224604ca08b7b12f831e00555a82db3b1e6359d9'
+npm error     at async Object.stat (node:internal/fs/promises:1030:18)
+npm error     at async C:\Program Files\nodejs\node_modules\npm\node_modules\cacache\lib\content\read.js:61:38
+npm error     at async C:\Program Files\nodejs\node_modules\npm\node_modules\cacache\lib\content\read.js:59:34 {
+npm error   errno: -4048,
+npm error   code: 'EPERM',
+npm error   syscall: 'stat',
+npm error   path: 'C:\\Users\\ishni\\AppData\\Local\\npm-cache\\_cacache\\content-v2\\sha512\\ad\\59\\2cbec9cd09d27fa2119ceb180fc3237c7a1782c6c88b33c9b1b84fedfe6395a897b03ee3b59a22e94c74224604ca08b7b12f831e00555a82db3b1e6359d9'
+npm error }
+npm error
+npm error The operation was rejected by your operating system.
+npm error It's possible that the file was already in use (by a text editor or antivirus),
+npm error or that you lack permissions to access it.
+npm error
+npm error If you believe this might be a permissions issue, please double-check the
+npm error permissions of the file and its containing directories, or try running
+npm error the command again as root/Administrator.
+npm error Log files were not written due to an error writing to the directory: C:\Users\ishni\AppData\Local\npm-cache\_logs
+npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal

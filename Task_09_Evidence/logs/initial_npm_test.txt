@@ -1,0 +1,15 @@
+{
+  "command": "npm test",
+  "cwd": "C:\\Users\\ishni\\AppData\\Local\\Temp\\SmartCampus_Task09_Verification\\merged",
+  "started_at": "2026-12-03T17:00:33+0500",
+  "duration_seconds": 2.964,
+  "exit_code": 1,
+  "log": "npm_test.txt"
+}
+
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+'vitest' is not recognized as an internal or external command,
+operable program or batch file.

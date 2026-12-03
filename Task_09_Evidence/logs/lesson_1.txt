@@ -1,0 +1,263 @@
+PAGE 1
+Software Engineering
+Lesson #13 - Practice
+PAGE 2
+Lesson #13 - Practice
+PAGE 3
+Agenda: Lesson #13 - Software Engineering - Practice
+1 Team Workflow and Collaboration
+2 Practice work #12
+3 Q & A
+PAGE 4
+Agenda: Lesson #13 - Software Engineering - Practice
+1 Team Workflow and Collaboration
+2 Practice work #12
+3 Q & A
+PAGE 5
+● Team Workflow and Collaboration
+● Practice work #13: Set up Git, issue tracking, and code review
+● Lecture #13: Background Agents and multi-agent review
+● Q&A
+Agenda: Lesson #13 - Software Engineering - Practice
+Agenda
+PAGE 6
+● Create a Git repository with a reproducible baseline.
+● Use issues, branches and commits to trace changes.
+● Open a pull request and conduct evidence-based code review.
+● Explain safe human/AI-agent collaboration and merge gates.
+Team Workflow and Collaboration
+Learning outcomes
+PAGE 7
+● Git records source history; hosting services coordinate 
+collaboration.
+● Issues describe problems, acceptance criteria, owners and status.
+● Branches isolate work; pull requests enable discussion and 
+review.
+● Tests and human approval protect the shared main branch.
+Team Workflow and Collaboration
+Why teams need a workflow
+PAGE 8
+● Repository: tracked project and commit history.
+● Commit: snapshot with a meaningful message.
+● Branch: independent line of development for one task.
+● Pull request: proposed change, diff, checks and review 
+conversation.
+Team Workflow and Collaboration
+Git fundamentals
+PAGE 9
+● Create an issue before changing code.
+● Include a clear problem, reproduction steps and acceptance 
+criteria.
+● Assign an owner and use labels or a simple board.
+● Link the branch, commits and pull request to the issue.
+Team Workflow and Collaboration
+Issue tracking
+PAGE 10
+● Correctness: does the change satisfy the issue?
+● Tests: do existing and new cases pass?
+● Security: no credentials, unsafe input handling or excessive 
+permissions.
+● Maintainability: small diff, readable names and clear 
+documentation.
+● Evidence: reviewer comments, author responses and final 
+decision.
+Team Workflow and Collaboration
+Code review checklist
+PAGE 11
+● Lecture #13 focuses on asynchronous background coding agents.
+● An agent may return a branch, diff, report or pull request for 
+review.
+● Agents may work in isolated cloud sandboxes with tests and 
+toolchains.
+● Review and approval remain essential before merging or 
+deploying.
+Team Workflow and Collaboration
+Connection to Lecture #13
+PAGE 12
+● Security reviewer: permissions, secrets and input risks.
+● Performance reviewer: unnecessary work and regressions.
+● Test reviewer: missing cases and weak assertions.
+● Combine findings; verify each against code or reproducible tests.
+● Simulated reviewer roles are sufficient; paid agents are not 
+required.
+Team Workflow and Collaboration
+Multi-agent review (Lecture #13)
+PAGE 13
+● Continue the Smart Campus Room Availability Checker from prior 
+practices.
+● Use fictional bookings and the existing acceptance criteria.
+● Team change: improve the validation message for a 121-minute 
+request.
+continues …
+Team Workflow and Collaboration
+Scenario: Smart Campus
+PAGE 14
+● Do not alter booking decisions or existing booking data.
+● Use a small safe change to practice the full collaboration cycle.
+Team Workflow and Collaboration
+Scenario: Smart Campus
+PAGE 15
+● AC1: start time is in the future.
+● AC2: duration is > 0 and ≤ 120 minutes.
+● AC3: overlapping bookings are unavailable.
+● AC4: blocked room is unavailable.
+● AC5: result is clear; bookings remain unchanged.
+● AC6: invalid inputs show understandable feedback.
+Team Workflow and Collaboration
+Shared acceptance criteria
+PAGE 16
+● Work in pairs or groups of three; rotate author and reviewer 
+roles.
+● Use Git, GitHub (or equivalent), an editor and existing tests.
+● One student authors a change; another independently reviews it.
+● Use only fictional data and a non-sensitive repository.
+● No paid AI subscriptions or background-agent access required.
+Team Workflow and Collaboration
+Class setup and roles
+PAGE 17
+Agenda: Lesson #13 - Software Engineering - Practice
+1 Team Workflow and Collaboration
+2 Practice work #13
+3 Q & A
+PAGE 18
+Open the final Smart Campus code-based project.
+Initialize Git or import the project into a new repository.
+Add README with setup and test instructions.
+Add .gitignore; verify that secrets and generated files are excluded.
+Make a baseline commit and capture the commit ID.
+Practice work #13
+Task #01 - Create the repository
+PAGE 19
+Create Issue #1: improve feedback for invalid duration > 120.
+State current behavior, expected behavior and acceptance criteria.
+Create Issue #2: add a regression test for 121 minutes.
+Assign owners and labels; show issue status on a board or list.
+Link related issues and keep scope small.
+Practice work #13
+Task #02 – Create and triage issues
+PAGE 20
+Create a branch such as fix/duration-feedback.
+Change only the validation message and any necessary focused code.
+Keep booking logic and fictional data unchanged.
+Make a meaningful commit referencing the issue.
+Push the branch; do not push directly to main.
+Practice work #13
+Task #03 – Branch and implement
+PAGE 21
+Run baseline tests and record actual results.
+Test duration 0, 120 and 121 minutes.
+Retest overlap, blocked room and adjacent intervals.
+Check that existing bookings remain unchanged.
+Save test command, output and any failures.
+Practice work #13
+Task #04 – Add and run tests
+PAGE 22
+Open a PR from the feature branch into main.
+Link Issue #1 and Issue #2 where applicable.
+Describe the problem, changed files, test evidence and risks.
+Attach before/after screenshots of the validation message.
+Request review from a teammate; do not self-approve.
+Practice work #13
+Task #05 – Open a pull request
+PAGE 23
+Reviewer reads the diff and linked acceptance criteria.
+Check behavior, security, readability and regression coverage.
+Leave at least two substantive comments or questions.
+Author responds and updates the branch if needed.
+Record approval, request-changes or rejection with justification.
+Practice work #13
+Task #06 – Perform human code review
+PAGE 24
+Ask an AI assistant to review the PR diff in read-only mode.
+Assign three review perspectives: security, performance and tests.
+Record findings with file/line evidence and severity.
+Classify each finding as confirmed, unverified or unsupported.
+Never accept an AI claim without independent verification.
+Practice work #13
+Task #07 – Simulate an AI-agent review
+PAGE 25
+Write a hypothetical agent task for Issue #2.
+Specify allowed files, commands, runtime and sandbox boundaries.
+Forbid secrets, production access, deployment and direct main 
+merges.
+Require a branch, diff, test logs and a pull request.
+Describe the human approval and rollback steps.
+Practice work #13
+Task #08 – Design a background-agent 
+task
+PAGE 26
+Resolve review comments and rerun checks.
+Ensure the PR has human approval and required tests pass.
+Merge only after the review gate is satisfied.
+Close or update linked issues and capture final commit history.
+If checks fail, leave PR open and document the blocker.
+Practice work #13
+Task #09 – Resolve and merge safely
+PAGE 27
+Issue -> branch -> commit -> pull request -> reviewer -> test result.
+Record issue IDs, branch name, commit IDs and PR number.
+Capture a screenshot of issue tracking and PR conversation.
+Include before/after test evidence and final merge status.
+Do not invent results for steps that were not completed.
+Practice work #13
+Evidence matrix
+PAGE 28
+● Draft a bounded background-agent task for a 121-minute 
+validation test.
+● Use an isolated feature branch and fictional test data only.
+● Allow only repository inspection, focused edits and local tests.
+● Return a diff, test output and a reviewable PR description.
+● Require human approval before merge; do not deploy.
+Practice work #13
+Suggested AI prompt – agent task
+PAGE 29
+● Issue is clear and linked to the PR.
+● Diff is focused; no secrets or unrelated changes.
+● Required tests pass and evidence is visible.
+● Reviewer questions are answered.
+● Human reviewer approves before merge.
+● If any gate fails, document NO MERGE and next steps.
+Practice work #13
+Review decision checklist
+PAGE 30
+Submission details
+● Repository name and baseline/final commit references.
+● Two issues with owners and acceptance criteria.
+● Feature branch, PR description and human review evidence.
+● Test table with expected and observed results.
+● AI review log and background-agent safeguards plan.
+● Short reflection: what collaboration prevented or improved.
+Practice work #13
+PAGE 31
+Submission
+At the end of class, please, send your work screenshots to b.azimkhanov@kbtu.kz, indicating 
+AI-Driven Software Engineering Practice #14, your full name and ID on the title (topic) of 
+your mail:
+Example: AI-Driven Software Engineering Practice #14, John Carmack, 21B081970
+● Your classes time and day of the week
+● Members of your group (min 2, max 5), their role (contribution), links to their PRs, commits etc.
+Example:
+See next page…
+Practice work #13
+
+PAGE 32
+Submission
+At the end of class, please, send your work screenshots to b.azimkhanov@kbtu.kz, indicating 
+AI-Driven Software Engineering Practice #14, your full name and ID on the title (topic) of 
+your mail:
+Example: AI-Driven Software Engineering Practice #14, John Carmack, 21B081970
+● AI tool name, version, model
+● Include: project link (live demo using the publish option) and export, GitHub/GitLab/BitBucket public repository with all 
+source code, report, screenshots, etc.
+● Repository name and baseline/final commit references.
+● Two issues with owners and acceptance criteria.
+● Feature branch, PR description and human review evidence.
+● Test table with expected and observed results.
+● AI review log and background-agent safeguards plan.
+● Short reflection: what collaboration prevented or improved.
+● Do not include OneDrive link, WinRAR, ZIP!
+Practice work #13
+
+PAGE 33
+Agenda: Lesson #13 - Software Engineering - Practice
+Q & A

@@ -1,0 +1,1048 @@
+{
+  "pr1_pr": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "pull_request": {
+        "url": "https://github.com/Thecool01/software-week14-group-work/pull/1",
+        "number": 1,
+        "state": "closed",
+        "merged": true,
+        "mergeable": false,
+        "draft": false,
+        "body": "## Task #08 - background-agent task for Issue #2 (role C)\n\nAdds `docs/agent-task.md`: a hypothetical, bounded task card for a background coding agent that would implement Issue #2 (regression test for a 121-minute request). Design only - no agent is run.\n\n### What the document defines\n- **Goal:** one new test file `src/lib/duration121.regression.test.ts` (121 min rejected with `DURATION_LIMIT` and the improved message; 0 / 120 boundaries; A101 bookings unchanged).\n- **Allowed files / commands** and an explicit **forbidden** list (booking rules, `rooms.ts`, `package.json`, lock file, configs, `.env*`, push to `main`, force push, merge, deploy, external network).\n- **Sandbox:** isolated container, no secrets, network only for `npm ci`, 20 min / 3 iterations.\n- **Required output:** branch, diff, test/typecheck/lint/build logs, red-before / green-after run, draft PR with `Closes #2`.\n- **Stop conditions, human approval steps, rollback** and a risk table.\n\n### Note for the author of #1 / #2\n`getExplanationReasonCode()` maps `DURATION_LIMIT` with `startsWith('Booking cannot be longer')` (`src/lib/availabilityExplanation.ts`). If the message in `src/lib/availability.ts` is reworded, keep that prefix or update the mapping, otherwise the reason code changes.\n\n### Changed files\n- `docs/agent-task.md` (new). No code changes.\n\nIssue numbers assume #1 = duration feedback and #2 = 121-minute regression test; I will update them if the issues get other numbers.\n\nPlease review (A or B) - no self-approval.\n",
+        "title": "Task #08: background-agent task design for Issue #2 (agent-task.md)",
+        "base": "main",
+        "base_sha": "72fbcd40de93d29a4b20afc794f757a0e56a6260",
+        "head": "docs/agent-task",
+        "head_sha": "85fed5eaab4e11863eac21881a6cf2dfd68b0af1",
+        "head_repo_id": 1482004334,
+        "head_repo_full_name": "Thecool01/software-week14-group-work",
+        "merge_commit_sha": "d9d3cc47a233f06255b669890828f88eb9fe52e6",
+        "user": {
+          "login": "Mark6374",
+          "name": "Mark6374",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+          "id": 195855186
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": "@@ -0,0 +1,83 @@\n+# Task #08 - Background-agent task for Issue #4 (design only)\n+\n+> Author: Mark Yeriskin (role C). This is a hypothetical task card: no background agent is run\n+> and no paid agent access is used. Issues in the team repo: #3 (better feedback for duration > 120)\n+> and #4 (regression test for 121 minutes); the change itself is PR #2.\n+\n+## 1. Task card (what the agent receives)\n+\n+```\n+TASK:   Issue #4 - add a regression test for a 121-minute booking request\n+REPO:   Thecool01/software-week14-group-work   (non-sensitive, fictional data only)\n+BASE:   main @ 72fbcd4 (update to the commit where Issue #3 is merged)\n+BRANCH: agent/issue-2-regression-test   (new branch created by the agent)\n+\n+GOAL\n+Add one focused automated test proving that a 121-minute request:\n+  - is rejected (not available),\n+  - returns reasonCode DURATION_LIMIT via checkCommonAvailability(),\n+  - shows the improved message from Issue #3 (mentions 121, the 120-minute limit and the allowed range).\n+Also keep the boundaries green: 0 minutes -> invalid, 120 minutes -> accepted.\n+Prove that the fictional bookings are unchanged after the checks.\n+```\n+\n+## 2. Boundaries\n+\n+| Item | Allowed | Forbidden |\n+|------|---------|-----------|\n+| Files (write) | one new test file: `src/lib/duration121.regression.test.ts` | `src/lib/availability.ts`, `src/lib/availabilityExplanation.ts`, `src/lib/bookingInput.ts`, `src/lib/commonAvailability.ts`, `src/data/rooms.ts`, `package.json`, `package-lock.json`, `vitest.config.ts`, CI config, `.env*` |\n+| Files (read) | `src/**`, `README.md`, `package.json` | anything outside the repository |\n+| Commands | `git status/diff/log`, `git checkout -b`, `git add/commit`, `git push` to the agent branch only, `npm ci`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run build` | `npm install <new package>`, push to `main`, `git push --force`, merging the PR, any deploy/publish command, `curl`/`wget` to external hosts |\n+| Data | fictional fixture only: room A101 from `src/data/rooms.ts` (bookings 09:00-10:00, 13:00-14:00, 17:00-18:00), simulated now 12:00 (`SIMULATED_NOW_MINUTES = 720`), e.g. start 14:00 + 121 min | real names, real accounts, production data |\n+| Secrets / prod | none are mounted; the agent never asks for them | API keys, tokens, passwords, production access |\n+\n+## 3. Sandbox / runtime\n+\n+- Isolated cloud container with a fresh clone of the repository, Node 22.22.2+ or 24.15.0+ (required by the test library, see README).\n+- No secrets or credentials in the environment; the agent token can push only to `agent/*` branches and open a **draft** PR, it cannot approve or merge.\n+- Network: only the npm registry during `npm ci`; everything else blocked.\n+- Limits: 20 minutes wall time, at most 3 \"run tests -> fix test\" iterations, then stop and report.\n+\n+## 4. Required output\n+\n+1. Branch `agent/issue-2-regression-test` pushed to the repository.\n+2. The diff (must contain only the allowed new test file).\n+3. Full logs of `npm test`, `npm run typecheck`, `npm run lint`, `npm run build` with exit codes.\n+4. A run of the new test against the **old** message showing it fails (\"red before\"), and against the new message showing it passes (\"green after\").\n+5. A draft pull request into `main` with: problem, changed files, test evidence, risks, `Closes #4`, label `tests`.\n+\n+## 5. Stop conditions (agent must stop and report, not improvise)\n+\n+- A forbidden file would need to change.\n+- A test outside the new file fails - do not \"fix\" production code.\n+- Anything asks for credentials, tokens, production access or deployment.\n+- The time or iteration limit is reached.\n+\n+## 6. Human approval (merge gate)\n+\n+1. A human reviewer from the team (not the person who started the agent) opens the draft PR.\n+2. Checks the diff: only the new test file, no secrets, no unrelated changes.\n+3. Re-runs `npm ci && npm test && npm run typecheck && npm run lint && npm run build` locally.\n+4. Confirms \"red before / green after\" and the acceptance criteria of Issue #4.\n+5. Leaves at least two comments, waits for answers, then **Approve** or **Request changes**.\n+6. Only after approval and green checks the PR is merged (branch rules on `main` require 1 approval); Issue #4 closes automatically.\n+7. The agent never deploys; deployment is not part of this task.\n+\n+## 7. Rollback\n+\n+1. Problem found before merge: close the PR and delete the agent branch; nothing reached `main`.\n+2. Problem found after merge: create a branch, `git revert <merge-commit>`, open a revert PR, get one approval, merge. No force push to `main`.\n+3. Re-open Issue #4 with a link to the revert PR and the failing evidence.\n+4. Since the agent never deploys, no production rollback is needed.\n+\n+## 8. Risks and safeguards\n+\n+| Risk | Safeguard |\n+|------|-----------|\n+| Agent changes booking logic so the test passes | write access only to one new test file; reviewer checks the diff |\n+| Message text drives the reason code: `getExplanationReasonCode()` maps `DURATION_LIMIT` with `startsWith('Booking cannot be longer')` | the test must assert both the message and `reasonCode === 'DURATION_LIMIT'`, so a wording change that breaks the mapping fails the test |\n+| Secret leak | no secrets in the sandbox; `.env*` forbidden and git-ignored |\n+| Supply-chain change | `package.json` and lock file forbidden; `npm ci` uses the existing lock file |\n+| Unreviewed merge | agent cannot merge; branch rules require a human approval |\n+| Fake or invented results | logs must show real commands and exit codes; reviewer re-runs the checks |\n+| Runaway cost / loop | 20-minute limit, 3 iterations, then stop |",
+        "comments": [],
+        "created_at": "2026-12-03T11:03:14Z",
+        "updated_at": "2026-12-03T11:40:02Z",
+        "closed_at": "2026-12-03T11:40:02Z",
+        "merged_at": "2026-12-03T11:40:02Z",
+        "commits": 3,
+        "changed_files": 1,
+        "additions": 83,
+        "deletions": 0,
+        "display_url": "https://github.com/Thecool01/software-week14-group-work/pull/1",
+        "display_title": "Task #08: background-agent task design for Issue #2 (agent-task.md)"
+      },
+      "url": "https://github.com/Thecool01/software-week14-group-work/pull/1",
+      "title": "Task #08: background-agent task design for Issue #2 (agent-task.md)",
+      "diff": "@@ -0,0 +1,83 @@\n+# Task #08 - Background-agent task for Issue #4 (design only)\n+\n+> Author: Mark Yeriskin (role C). This is a hypothetical task card: no background agent is run\n+> and no paid agent access is used. Issues in the team repo: #3 (better feedback for duration > 120)\n+> and #4 (regression test for 121 minutes); the change itself is PR #2.\n+\n+## 1. Task card (what the agent receives)\n+\n+```\n+TASK:   Issue #4 - add a regression test for a 121-minute booking request\n+REPO:   Thecool01/software-week14-group-work   (non-sensitive, fictional data only)\n+BASE:   main @ 72fbcd4 (update to the commit where Issue #3 is merged)\n+BRANCH: agent/issue-2-regression-test   (new branch created by the agent)\n+\n+GOAL\n+Add one focused automated test proving that a 121-minute request:\n+  - is rejected (not available),\n+  - returns reasonCode DURATION_LIMIT via checkCommonAvailability(),\n+  - shows the improved message from Issue #3 (mentions 121, the 120-minute limit and the allowed range).\n+Also keep the boundaries green: 0 minutes -> invalid, 120 minutes -> accepted.\n+Prove that the fictional bookings are unchanged after the checks.\n+```\n+\n+## 2. Boundaries\n+\n+| Item | Allowed | Forbidden |\n+|------|---------|-----------|\n+| Files (write) | one new test file: `src/lib/duration121.regression.test.ts` | `src/lib/availability.ts`, `src/lib/availabilityExplanation.ts`, `src/lib/bookingInput.ts`, `src/lib/commonAvailability.ts`, `src/data/rooms.ts`, `package.json`, `package-lock.json`, `vitest.config.ts`, CI config, `.env*` |\n+| Files (read) | `src/**`, `README.md`, `package.json` | anything outside the repository |\n+| Commands | `git status/diff/log`, `git checkout -b`, `git add/commit`, `git push` to the agent branch only, `npm ci`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run build` | `npm install <new package>`, push to `main`, `git push --force`, merging the PR, any deploy/publish command, `curl`/`wget` to external hosts |\n+| Data | fictional fixture only: room A101 from `src/data/rooms.ts` (bookings 09:00-10:00, 13:00-14:00, 17:00-18:00), simulated now 12:00 (`SIMULATED_NOW_MINUTES = 720`), e.g. start 14:00 + 121 min | real names, real accounts, production data |\n+| Secrets / prod | none are mounted; the agent never asks for them | API keys, tokens, passwords, production access |\n+\n+## 3. Sandbox / runtime\n+\n+- Isolated cloud container with a fresh clone of the repository, Node 22.22.2+ or 24.15.0+ (required by the test library, see README).\n+- No secrets or credentials in the environment; the agent token can push only to `agent/*` branches and open a **draft** PR, it cannot approve or merge.\n+- Network: only the npm registry during `npm ci`; everything else blocked.\n+- Limits: 20 minutes wall time, at most 3 \"run tests -> fix test\" iterations, then stop and report.\n+\n+## 4. Required output\n+\n+1. Branch `agent/issue-2-regression-test` pushed to the repository.\n+2. The diff (must contain only the allowed new test file).\n+3. Full logs of `npm test`, `npm run typecheck`, `npm run lint`, `npm run build` with exit codes.\n+4. A run of the new test against the **old** message showing it fails (\"red before\"), and against the new message showing it passes (\"green after\").\n+5. A draft pull request into `main` with: problem, changed files, test evidence, risks, `Closes #4`, label `tests`.\n+\n+## 5. Stop conditions (agent must stop and report, not improvise)\n+\n+- A forbidden file would need to change.\n+- A test outside the new file fails - do not \"fix\" production code.\n+- Anything asks for credentials, tokens, production access or deployment.\n+- The time or iteration limit is reached.\n+\n+## 6. Human approval (merge gate)\n+\n+1. A human reviewer from the team (not the person who started the agent) opens the draft PR.\n+2. Checks the diff: only the new test file, no secrets, no unrelated changes.\n+3. Re-runs `npm ci && npm test && npm run typecheck && npm run lint && npm run build` locally.\n+4. Confirms \"red before / green after\" and the acceptance criteria of Issue #4.\n+5. Leaves at least two comments, waits for answers, then **Approve** or **Request changes**.\n+6. Only after approval and green checks the PR is merged (branch rules on `main` require 1 approval); Issue #4 closes automatically.\n+7. The agent never deploys; deployment is not part of this task.\n+\n+## 7. Rollback\n+\n+1. Problem found before merge: close the PR and delete the agent branch; nothing reached `main`.\n+2. Problem found after merge: create a branch, `git revert <merge-commit>`, open a revert PR, get one approval, merge. No force push to `main`.\n+3. Re-open Issue #4 with a link to the revert PR and the failing evidence.\n+4. Since the agent never deploys, no production rollback is needed.\n+\n+## 8. Risks and safeguards\n+\n+| Risk | Safeguard |\n+|------|-----------|\n+| Agent changes booking logic so the test passes | write access only to one new test file; reviewer checks the diff |\n+| Message text drives the reason code: `getExplanationReasonCode()` maps `DURATION_LIMIT` with `startsWith('Booking cannot be longer')` | the test must assert both the message and `reasonCode === 'DURATION_LIMIT'`, so a wording change that breaks the mapping fails the test |\n+| Secret leak | no secrets in the sandbox; `.env*` forbidden and git-ignored |\n+| Supply-chain change | `package.json` and lock file forbidden; `npm ci` uses the existing lock file |\n+| Unreviewed merge | agent cannot merge; branch rules require a human approval |\n+| Fake or invented results | logs must show real commands and exit codes; reviewer re-runs the checks |\n+| Runaway cost / loop | 20-minute limit, 3 iterations, then stop |",
+      "comments": null,
+      "display_url": "https://github.com/Thecool01/software-week14-group-work/pull/1",
+      "display_title": "Task #08: background-agent task design for Issue #2 (agent-task.md)"
+    },
+    "isError": false
+  },
+  "pr1_comments": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "comments": [],
+      "url": "https://github.com/Thecool01/software-week14-group-work/pull/1",
+      "title": "Thecool01/software-week14-group-work PR #1 comments",
+      "display_url": "https://github.com/Thecool01/software-week14-group-work/pull/1",
+      "display_title": "Thecool01/software-week14-group-work PR #1 comments"
+    },
+    "isError": false
+  },
+  "pr1_reviews": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "reviews": []
+    },
+    "isError": false
+  },
+  "pr1_threads": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "review_threads": []
+    },
+    "isError": false
+  },
+  "pr2_pr": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "pull_request": {
+        "url": "https://github.com/Thecool01/software-week14-group-work/pull/2",
+        "number": 2,
+        "state": "closed",
+        "merged": true,
+        "mergeable": false,
+        "draft": false,
+        "body": "## Improve feedback for booking duration > 120 minutes\r\n\r\nCloses #3\r\nCloses #4\r\n\r\n### Problem\r\nA 121-minute request was rejected with a generic message:\r\n`Booking cannot be longer than 120 minutes.`\r\nIt did not tell the user what they requested or how to fix it (AC6: understandable feedback).\r\n\r\n### Change\r\n- `src/lib/availability.ts`: the AC2 message now includes the requested duration and how much to shorten:\r\n  `Booking cannot be longer than 120 minutes. You requested 121 minutes; shorten it by 1 minute.`\r\n  (plural for more than 1 minute, e.g. \"shorten it by 60 minutes\").\r\n- The prefix `Booking cannot be longer` is **kept on purpose**: `getExplanationReasonCode()` uses it to return `DURATION_LIMIT`. Changing it would silently turn the code into `UNAVAILABLE`.\r\n- Reuses `MAX_BOOKING_MINUTES`; no new hard-coded 120.\r\n- Booking decisions, rule order, UI design and fixture data are **unchanged**.\r\n\r\n### Changed files\r\n| File | Change | Commit |\r\n|---|---|---|\r\n| `src/lib/availability.ts` | more detailed AC2 message | `1675bdb` (#3) |\r\n| `src/components/CommonContractChecker.test.tsx` | exact-message assertion updated to the new full text (still exact, not weakened) | `1675bdb` (#3) |\r\n| `src/lib/availability.duration-feedback.test.ts` | 8 regression tests, `hm(\"HH:MM\")` helper | `aba2aa9`, `5830401` (#4) |\r\n\r\n### Test evidence\r\nCommands: `npm test`, `npm run typecheck`, `npm run lint`\r\n\r\n| Case | Expected | Before | After |\r\n|---|---|---|---|\r\n| Full suite | all pass | 12 files, **121 passed** | 13 files, **129 passed** |\r\n| 121 min (14:00 → 16:01, A101) | rejected, clear message, `DURATION_LIMIT` | rejected, \"Booking cannot be longer than 120 minutes.\" | rejected, \"…You requested 121 minutes; shorten it by 1 minute.\", `DURATION_LIMIT` |\r\n| 180 min | rejected, plural | generic message | \"…shorten it by 60 minutes.\" |\r\n| 120 min (14:00 → 16:00) | available | available | available |\r\n| 0 min | rejected, `INVALID_INTERVAL` | same | same |\r\n| 15:00 + 600 min (combined) | `INVALID_INTERVAL` primary, duration hint secondary | primary only | same, documented by test |\r\n| Overlap 13:30 → 14:30 | `OVERLAP` | same | same |\r\n| Blocked room C310 | `ROOM_BLOCKED` | same | same |\r\n| Adjacent 14:00 → 15:00 / 12:30 → 13:00 | available | same | same |\r\n| Fixture bookings | unchanged | unchanged | unchanged |\r\n| typecheck / lint / build | clean | clean | clean |\r\n\r\nRegression check: the new test file run against the **old** `availability.ts` gives 3 failed / 4 passed — the tests catch the old message.\r\n\r\n### Screenshots\r\n<img width=\"1470\" height=\"1059\" alt=\"3-npm-test-129-passed\" src=\"https://github.com/user-attachments/assets/d2ced031-d897-4e48-a6f0-a0ada2c0b9d6\" />\r\n<img width=\"1920\" height=\"1350\" alt=\"1-before-main-121min\" src=\"https://github.com/user-attachments/assets/add0a764-7c9a-4196-a8dd-57dc11c2eed4\" />\r\n<img width=\"1920\" height=\"1359\" alt=\"2-after-branch-121min\" src=\"https://github.com/user-attachments/assets/14e60f2c-6ceb-44fd-8ee8-7bee5e9bb5bc\" />\r\n\r\n### Risks\r\n- Low. Only the message text for AC2 changed; `available` and the reason code are the same for every input.\r\n- Any code that compares the old message exactly would need the new text (only one test did; updated).\r\n- `availabilityExplanation.ts` still says \"exceeds 120 minutes\" in its mock explanation — left unchanged to keep the diff focused.\r\n\r\n### Review\r\nRequesting review from Participant C. Not self-approved.\r\n\r\n",
+        "title": "Fix/duration feedback",
+        "base": "main",
+        "base_sha": "72fbcd40de93d29a4b20afc794f757a0e56a6260",
+        "head": "fix/duration-feedback",
+        "head_sha": "58304013c18529ceb7bb3f990628b01dbb59afb1",
+        "head_repo_id": 1482004334,
+        "head_repo_full_name": "Thecool01/software-week14-group-work",
+        "merge_commit_sha": "8cd8b359991d63b00b14c085dac00e55acee871b",
+        "user": {
+          "login": "xlebur",
+          "name": "xlebur",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+          "id": 153486796
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": "@@ -52,7 +52,12 @@ describe('Common Contract Checker UI', () => {\n     expectResult('Unavailable', false, 'OVERLAP', /Overlaps existing booking: 13:00–14:00/);\n     change('Start Time', '15:00');\n     change('Duration in minutes', '121');\n-    expectResult('Validation Error', false, 'DURATION_LIMIT', 'Booking cannot be longer than 120 minutes.');\n+    expectResult(\n+      'Validation Error',\n+      false,\n+      'DURATION_LIMIT',\n+      'Booking cannot be longer than 120 minutes. You requested 121 minutes; shorten it by 1 minute.'\n+    );\n     change('Duration in minutes', '0');\n     expectResult('Validation Error', false, 'INVALID_INTERVAL', /End time must be later/);\n     change('Duration in minutes', '60');\n@@ -0,0 +1,88 @@\n+import { describe, it, expect } from 'vitest';\n+import { rooms } from '@/data/rooms';\n+import { checkAvailability, MAX_BOOKING_MINUTES, SIMULATED_NOW_MINUTES } from '@/lib/availability';\n+import { getExplanationReasonCode } from '@/lib/availabilityExplanation';\n+import { checkCommonAvailability } from '@/lib/commonAvailability';\n+import { timeInputToMinutes } from '@/lib/time';\n+\n+// Regression tests for Issue #3 / #4: feedback for durations around the 120-minute limit.\n+// Uses only the fictional fixtures; the simulated current time is 12:00.\n+const a101 = rooms.find((room) => room.id === 'room-a101')!;\n+const c310 = rooms.find((room) => room.id === 'room-c310')!;\n+const NOW = SIMULATED_NOW_MINUTES;\n+\n+/** \"HH:MM\" -> minutes after midnight, so test intervals read as clock times. */\n+const hm = (time: string): number => timeInputToMinutes(time);\n+\n+describe('Duration feedback (Issue #3 / #4)', () => {\n+  it('121 minutes: rejected with requested duration, limit and how much to shorten', () => {\n+    // 14:00–16:01 avoids every A101 booking, so the duration is the only reason.\n+    const result = checkAvailability(a101, hm('14:00'), hm('16:01'), NOW);\n+    expect(result.available).toBe(false);\n+    expect(result.reasons).toEqual([\n+      'Booking cannot be longer than 120 minutes. You requested 121 minutes; shorten it by 1 minute.',\n+    ]);\n+    expect(result.reason).toBe(result.reasons[0]);\n+  });\n+\n+  it('121 minutes: still maps to the DURATION_LIMIT reason code', () => {\n+    expect(getExplanationReasonCode(checkAvailability(a101, hm('14:00'), hm('16:01'), NOW))).toBe('DURATION_LIMIT');\n+    expect(checkCommonAvailability({ startTime: '14:00', duration: '121', blocked: false })).toEqual({\n+      available: false,\n+      reasonCode: 'DURATION_LIMIT',\n+      message: 'Booking cannot be longer than 120 minutes. You requested 121 minutes; shorten it by 1 minute.',\n+    });\n+  });\n+\n+  it('uses the plural form when more than one minute over the limit', () => {\n+    const result = checkAvailability(a101, hm('14:00'), hm('17:00'), NOW);\n+    expect(result.reasons[0]).toBe(\n+      'Booking cannot be longer than 120 minutes. You requested 180 minutes; shorten it by 60 minutes.'\n+    );\n+  });\n+\n+  it('120 minutes: still available with no duration message', () => {\n+    const result = checkAvailability(a101, hm('14:00'), hm('14:00') + MAX_BOOKING_MINUTES, NOW);\n+    expect(result.available).toBe(true);\n+    expect(result.reasons).toEqual([]);\n+    expect(result.reason).toBe('Room is available for the selected interval.');\n+  });\n+\n+  it('0 minutes: invalid interval message, not a duration message', () => {\n+    const result = checkAvailability(a101, hm('15:00'), hm('15:00'), NOW);\n+    expect(result.available).toBe(false);\n+    expect(getExplanationReasonCode(result)).toBe('INVALID_INTERVAL');\n+    expect(result.reasons.some((r) => r.startsWith('Booking cannot be longer'))).toBe(false);\n+  });\n+\n+  it('combined errors keep the documented priority: invalid interval before duration limit', () => {\n+    // 15:00 + 600 min ends past midnight AND is too long. The interval reason must stay\n+    // primary; the duration hint is still computed, but only as a secondary reason.\n+    const result = checkAvailability(a101, hm('15:00'), hm('15:00') + 600, NOW);\n+    expect(result.reasons[0]).toMatch(/^End time must be later/);\n+    expect(result.reasons[1]).toBe(\n+      'Booking cannot be longer than 120 minutes. You requested 600 minutes; shorten it by 480 minutes.'\n+    );\n+    expect(getExplanationReasonCode(result)).toBe('INVALID_INTERVAL');\n+    expect(checkCommonAvailability({ startTime: '15:00', duration: '600', blocked: false })).toMatchObject({\n+      available: false,\n+      reasonCode: 'INVALID_INTERVAL',\n+      message: result.reasons[0],\n+    });\n+  });\n+\n+  it('overlap, blocked room and adjacent intervals are unchanged', () => {\n+    expect(getExplanationReasonCode(checkAvailability(a101, hm('13:30'), hm('14:30'), NOW))).toBe('OVERLAP');\n+    expect(getExplanationReasonCode(checkAvailability(c310, hm('14:00'), hm('15:00'), NOW))).toBe('ROOM_BLOCKED');\n+    // Touching A101's 13:00–14:00 booking at both ends is allowed.\n+    expect(checkAvailability(a101, hm('14:00'), hm('15:00'), NOW).available).toBe(true);\n+    expect(checkAvailability(a101, hm('12:30'), hm('13:00'), NOW).available).toBe(true);\n+  });\n+\n+  it('does not change fixture bookings when rejecting a long request', () => {\n+    const before = JSON.stringify(rooms);\n+    checkAvailability(a101, hm('14:00'), hm('16:01'), NOW);\n+    checkAvailability(a101, hm('11:40'), hm('16:40'), NOW);\n+    expect(JSON.stringify(rooms)).toBe(before);\n+  });\n+});\n@@ -39,9 +39,15 @@ export function checkAvailability(\n     reasons.push('Start time must be after the current time.');\n   }\n \n-  // AC2: max duration\n-  if (end - start > MAX_BOOKING_MINUTES) {\n-    reasons.push(`Booking cannot be longer than ${MAX_BOOKING_MINUTES} minutes.`);\n+  // AC2: max duration. Keep the \"Booking cannot be longer\" prefix:\n+  // getExplanationReasonCode() maps it to DURATION_LIMIT.\n+  const duration = end - start;\n+  if (duration > MAX_BOOKING_MINUTES) {\n+    const excess = duration - MAX_BOOKING_MINUTES;\n+    reasons.push(\n+      `Booking cannot be longer than ${MAX_BOOKING_MINUTES} minutes. ` +\n+        `You requested ${duration} minutes; shorten it by ${excess} minute${excess === 1 ? '' : 's'}.`\n+    );\n   }\n \n   // AC3: room blocked",
+        "comments": [
+          {
+            "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#discussion_r4783873030",
+            "body": "Question about combined errors: for 15:00 + 600 min the Common Contract Checker shows only the primary reason (`INVALID_INTERVAL`, \"End time must be ... within the same day\"), so the new \"shorten it by 480 minutes\" hint is never visible. I think that is OK because of the documented reason priority, but could you add one test that documents this case, so nobody \"fixes\" the order later by accident?",
+            "user": {
+              "login": "Mark6374",
+              "name": "Mark6374",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+              "id": 195855186
+            },
+            "id": 4783873030,
+            "pull_request_review_id": 6168685470,
+            "in_reply_to_id": null,
+            "created_at": "2026-12-03T11:17:49Z",
+            "updated_at": "2026-12-03T11:19:24Z",
+            "review": null,
+            "side": "RIGHT",
+            "line": 50,
+            "start_line": 45,
+            "path": "src/lib/availability.ts",
+            "body_html": "<p dir=\"auto\">Question about combined errors: for 15:00 + 600 min the Common Contract Checker shows only the primary reason (<code class=\"notranslate\">INVALID_INTERVAL</code>, \"End time must be ... within the same day\"), so the new \"shorten it by 480 minutes\" hint is never visible. I think that is OK because of the documented reason priority, but could you add one test that documents this case, so nobody \"fixes\" the order later by accident?</p>"
+          },
+          {
+            "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#discussion_r4783879270",
+            "body": "Small readability point: values like 840 / 961 / 1020 are hard to read. Named constants (e.g. `T14_00 = 14 * 60`) or a small `hm(\"14:00\")` helper would make the cases self-explanatory.",
+            "user": {
+              "login": "Mark6374",
+              "name": "Mark6374",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+              "id": 195855186
+            },
+            "id": 4783879270,
+            "pull_request_review_id": 6168685470,
+            "in_reply_to_id": null,
+            "created_at": "2026-12-03T11:18:21Z",
+            "updated_at": "2026-12-03T11:19:24Z",
+            "review": null,
+            "side": "RIGHT",
+            "line": null,
+            "start_line": null,
+            "path": "src/lib/availability.duration-feedback.test.ts",
+            "body_html": "<p dir=\"auto\">Small readability point: values like 840 / 961 / 1020 are hard to read. Named constants (e.g. <code class=\"notranslate\">T14_00 = 14 * 60</code>) or a small <code class=\"notranslate\">hm(\"14:00\")</code> helper would make the cases self-explanatory.</p>"
+          },
+          {
+            "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#pullrequestreview-6168685470",
+            "body": "**Review (role C): Request changes**\n\nThe code change is correct and focused. I ran the checks locally on aba2aa9: `npm test` 128/128, `npm run typecheck`, `npm run lint`, `npm run build` all pass. I also re-ran the new test file against the old `availability.ts` and got 3 failed / 4 passed, as stated. Keeping the `Booking cannot be longer` prefix (so `DURATION_LIMIT` still works) is a good call, and it is covered by a test.\n\n**1. Issue links (blocking).** `Closes #1` / `Closes #2` point to the wrong items: #1 is the agent-task PR and #2 is this PR itself. The issues now exist as **#3** (feedback message) and **#4** (regression test). Please change the description to `Closes #3` and `Closes #4`, so the issues close on merge and the issue → PR link for the evidence matrix is correct. (The commit messages also say `(#1)` / `(#2)`; no need to rewrite them, just keep it in mind for new commits.)\n\n**2. Combined errors** - see my comment on `availability.ts` lines 45-50 (a test that documents the priority case).\n\n**3. Readability of test values** - see my comment on the test file (optional).\n\n**4. Follow-up (optional, not for this PR):** `availabilityExplanation.ts:115` still says \"exceeds 120 minutes\" with a hard-coded 120. Maybe open a follow-up issue so the two texts don't drift apart.\n\nI'm requesting changes only because of point 1 - the review gate needs a clear issue linked to the PR. I'll approve once the links are fixed; point 2 is a small test addition, points 3-4 are optional.\n",
+            "user": {
+              "login": "Mark6374",
+              "name": "Mark6374",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+              "id": 195855186
+            },
+            "id": 6168685470,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-12-03T11:19:24Z",
+            "updated_at": null,
+            "review": "CHANGES_REQUESTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\"><strong>Review (role C): Request changes</strong></p>\n<p dir=\"auto\">The code change is correct and focused. I ran the checks locally on <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/Thecool01/software-week14-group-work/commit/aba2aa974624e027e5031595dc67afc644d1de56/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/commit/aba2aa974624e027e5031595dc67afc644d1de56\"><tt>aba2aa9</tt></a>: <code class=\"notranslate\">npm test</code> 128/128, <code class=\"notranslate\">npm run typecheck</code>, <code class=\"notranslate\">npm run lint</code>, <code class=\"notranslate\">npm run build</code> all pass. I also re-ran the new test file against the old <code class=\"notranslate\">availability.ts</code> and got 3 failed / 4 passed, as stated. Keeping the <code class=\"notranslate\">Booking cannot be longer</code> prefix (so <code class=\"notranslate\">DURATION_LIMIT</code> still works) is a good call, and it is covered by a test.</p>\n<p dir=\"auto\"><strong>1. Issue links (blocking).</strong> <code class=\"notranslate\">Closes #1</code> / <code class=\"notranslate\">Closes #2</code> point to the wrong items: <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6766943128\" data-permission-text=\"Title is private\" data-url=\"https://github.com/Thecool01/software-week14-group-work/issues/1\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/Thecool01/software-week14-group-work/pull/1/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/pull/1\">#1</a> is the agent-task PR and <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6766995032\" data-permission-text=\"Title is private\" data-url=\"https://github.com/Thecool01/software-week14-group-work/issues/2\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/Thecool01/software-week14-group-work/pull/2/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/pull/2\">#2</a> is this PR itself. The issues now exist as <strong><a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6767022658\" data-permission-text=\"Title is private\" data-url=\"https://github.com/Thecool01/software-week14-group-work/issues/3\" data-hovercard-type=\"issue\" data-hovercard-url=\"/Thecool01/software-week14-group-work/issues/3/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/issues/3\">#3</a></strong> (feedback message) and <strong><a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6767051811\" data-permission-text=\"Title is private\" data-url=\"https://github.com/Thecool01/software-week14-group-work/issues/4\" data-hovercard-type=\"issue\" data-hovercard-url=\"/Thecool01/software-week14-group-work/issues/4/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/issues/4\">#4</a></strong> (regression test). Please change the description to <code class=\"notranslate\">Closes #3</code> and <code class=\"notranslate\">Closes #4</code>, so the issues close on merge and the issue → PR link for the evidence matrix is correct. (The commit messages also say <code class=\"notranslate\">(#1)</code> / <code class=\"notranslate\">(#2)</code>; no need to rewrite them, just keep it in mind for new commits.)</p>\n<p dir=\"auto\"><strong>2. Combined errors</strong> - see my comment on <code class=\"notranslate\">availability.ts</code> lines 45-50 (a test that documents the priority case).</p>\n<p dir=\"auto\"><strong>3. Readability of test values</strong> - see my comment on the test file (optional).</p>\n<p dir=\"auto\"><strong>4. Follow-up (optional, not for this PR):</strong> <code class=\"notranslate\">availabilityExplanation.ts:115</code> still says \"exceeds 120 minutes\" with a hard-coded 120. Maybe open a follow-up issue so the two texts don't drift apart.</p>\n<p dir=\"auto\">I'm requesting changes only because of point 1 - the review gate needs a clear issue linked to the PR. I'll approve once the links are fixed; point 2 is a small test addition, points 3-4 are optional.</p>"
+          },
+          {
+            "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#discussion_r4783991416",
+            "body": "Good catch, you're right. For 15:00 + 600 min the result is:\r\n\r\n- `reasons[0]`: `End time must be later than start time and within the same day (00:00–24:00).` → `INVALID_INTERVAL`\r\n- `reasons[1]`: `Booking cannot be longer than 120 minutes. You requested 600 minutes; shorten it by 480 minutes.`\r\n\r\nSo the hint is still computed but only as a secondary reason, which matches the documented priority (invalid interval before duration limit). I kept the order and added the test `combined errors keep the documented priority: invalid interval before duration limit` in `5830401`. It checks `reasons[0]`, `reasons[1]`, the `INVALID_INTERVAL` code and the Common Contract Checker result, so changing the order would break it.\r\n",
+            "user": {
+              "login": "xlebur",
+              "name": "xlebur",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+              "id": 153486796
+            },
+            "id": 4783991416,
+            "pull_request_review_id": 6168844228,
+            "in_reply_to_id": 4783873030,
+            "created_at": "2026-12-03T11:27:58Z",
+            "updated_at": "2026-12-03T11:28:35Z",
+            "review": null,
+            "side": "RIGHT",
+            "line": 50,
+            "start_line": 45,
+            "path": "src/lib/availability.ts",
+            "body_html": "<p dir=\"auto\">Good catch, you're right. For 15:00 + 600 min the result is:</p>\n<ul dir=\"auto\">\n<li><code class=\"notranslate\">reasons[0]</code>: <code class=\"notranslate\">End time must be later than start time and within the same day (00:00–24:00).</code> → <code class=\"notranslate\">INVALID_INTERVAL</code></li>\n<li><code class=\"notranslate\">reasons[1]</code>: <code class=\"notranslate\">Booking cannot be longer than 120 minutes. You requested 600 minutes; shorten it by 480 minutes.</code></li>\n</ul>\n<p dir=\"auto\">So the hint is still computed but only as a secondary reason, which matches the documented priority (invalid interval before duration limit). I kept the order and added the test <code class=\"notranslate\">combined errors keep the documented priority: invalid interval before duration limit</code> in <code class=\"notranslate\">5830401</code>. It checks <code class=\"notranslate\">reasons[0]</code>, <code class=\"notranslate\">reasons[1]</code>, the <code class=\"notranslate\">INVALID_INTERVAL</code> code and the Common Contract Checker result, so changing the order would break it.</p>"
+          },
+          {
+            "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#pullrequestreview-6168844228",
+            "body": "",
+            "user": {
+              "login": "xlebur",
+              "name": "xlebur",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+              "id": 153486796
+            },
+            "id": 6168844228,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-12-03T11:27:58Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          },
+          {
+            "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#discussion_r4784002889",
+            "body": "Agreed, done in `5830401`. I added a small `hm(\"HH:MM\")` helper that reuses the existing `timeInputToMinutes()` from `time.ts` (no new conversion logic), so the cases now read `hm('14:00')`, `hm('16:01')`, `hm('17:00')` and so on. The assertions are unchanged.",
+            "user": {
+              "login": "xlebur",
+              "name": "xlebur",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+              "id": 153486796
+            },
+            "id": 4784002889,
+            "pull_request_review_id": 6168858533,
+            "in_reply_to_id": 4783879270,
+            "created_at": "2026-12-03T11:28:58Z",
+            "updated_at": "2026-12-03T11:28:58Z",
+            "review": null,
+            "side": "RIGHT",
+            "line": null,
+            "start_line": null,
+            "path": "src/lib/availability.duration-feedback.test.ts",
+            "body_html": "<p dir=\"auto\">Agreed, done in <code class=\"notranslate\">5830401</code>. I added a small <code class=\"notranslate\">hm(\"HH:MM\")</code> helper that reuses the existing <code class=\"notranslate\">timeInputToMinutes()</code> from <code class=\"notranslate\">time.ts</code> (no new conversion logic), so the cases now read <code class=\"notranslate\">hm('14:00')</code>, <code class=\"notranslate\">hm('16:01')</code>, <code class=\"notranslate\">hm('17:00')</code> and so on. The assertions are unchanged.</p>"
+          },
+          {
+            "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#pullrequestreview-6168858533",
+            "body": "",
+            "user": {
+              "login": "xlebur",
+              "name": "xlebur",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+              "id": 153486796
+            },
+            "id": 6168858533,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-12-03T11:28:58Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          },
+          {
+            "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#issuecomment-7376767294",
+            "body": "Thanks for the careful review and for re-running the regression check against the old code.\r\n\r\n1. **Issue links (blocking)**: fixed. The description now says `Closes #3` / `Closes #4`. The table and test evidence are updated too. The old commits keep `(#1)` / `(#2)` as you suggested; the new commit `5830401` references `#4`.\r\n2. **Combined errors**: added the test, see the reply on `availability.ts`.\r\n3. **Readability**: done, see the reply on the test file.\r\n4. **Follow-up for `availabilityExplanation.ts:115`**: agreed, keeping it out of this PR to keep the diff focused. I'll open a follow-up issue: \"Use MAX_BOOKING_MINUTES in the DURATION_LIMIT mock explanation\".\r\n\r\nRe-checked on `5830401`: `npm test` 129/129, `npm run typecheck`, `npm run lint` and `npm run build` all pass. Ready for another look.",
+            "user": {
+              "login": "xlebur",
+              "name": "xlebur",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+              "id": 153486796
+            },
+            "id": 7376767294,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-12-03T11:29:12Z",
+            "updated_at": "2026-12-03T11:29:12Z",
+            "review": null,
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Thanks for the careful review and for re-running the regression check against the old code.</p>\n<ol dir=\"auto\">\n<li><strong>Issue links (blocking)</strong>: fixed. The description now says <code class=\"notranslate\">Closes #3</code> / <code class=\"notranslate\">Closes #4</code>. The table and test evidence are updated too. The old commits keep <code class=\"notranslate\">(#1)</code> / <code class=\"notranslate\">(#2)</code> as you suggested; the new commit <code class=\"notranslate\">5830401</code> references <code class=\"notranslate\">#4</code>.</li>\n<li><strong>Combined errors</strong>: added the test, see the reply on <code class=\"notranslate\">availability.ts</code>.</li>\n<li><strong>Readability</strong>: done, see the reply on the test file.</li>\n<li><strong>Follow-up for <code class=\"notranslate\">availabilityExplanation.ts:115</code></strong>: agreed, keeping it out of this PR to keep the diff focused. I'll open a follow-up issue: \"Use MAX_BOOKING_MINUTES in the DURATION_LIMIT mock explanation\".</li>\n</ol>\n<p dir=\"auto\">Re-checked on <code class=\"notranslate\">5830401</code>: <code class=\"notranslate\">npm test</code> 129/129, <code class=\"notranslate\">npm run typecheck</code>, <code class=\"notranslate\">npm run lint</code> and <code class=\"notranslate\">npm run build</code> all pass. Ready for another look.</p>"
+          },
+          {
+            "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#pullrequestreview-6168914081",
+            "body": "Re-checked 5830401: all four points are addressed. `Closes #3` / `Closes #4` are correct and the PR is linked to both issues; the new test documents the reason priority for combined errors; `hm()` makes the cases readable; the follow-up for `availabilityExplanation.ts:115` is fine as a separate issue. Production code is unchanged since my first review. `npm test` 129/129, typecheck, lint and build pass. Minor note: with the new combined-errors test, the file against the old `availability.ts` now gives 4 failed / 4 passed (the description still says 3 / 4), not blocking. Approving.",
+            "user": {
+              "login": "Mark6374",
+              "name": "Mark6374",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+              "id": 195855186
+            },
+            "id": 6168914081,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2026-12-03T11:33:17Z",
+            "updated_at": null,
+            "review": "APPROVED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": "<p dir=\"auto\">Re-checked <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/Thecool01/software-week14-group-work/commit/58304013c18529ceb7bb3f990628b01dbb59afb1/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/commit/58304013c18529ceb7bb3f990628b01dbb59afb1\"><tt>5830401</tt></a>: all four points are addressed. <code class=\"notranslate\">Closes #3</code> / <code class=\"notranslate\">Closes #4</code> are correct and the PR is linked to both issues; the new test documents the reason priority for combined errors; <code class=\"notranslate\">hm()</code> makes the cases readable; the follow-up for <code class=\"notranslate\">availabilityExplanation.ts:115</code> is fine as a separate issue. Production code is unchanged since my first review. <code class=\"notranslate\">npm test</code> 129/129, typecheck, lint and build pass. Minor note: with the new combined-errors test, the file against the old <code class=\"notranslate\">availability.ts</code> now gives 4 failed / 4 passed (the description still says 3 / 4), not blocking. Approving.</p>"
+          }
+        ],
+        "created_at": "2026-12-03T11:06:15Z",
+        "updated_at": "2026-12-03T11:38:37Z",
+        "closed_at": "2026-12-03T11:38:37Z",
+        "merged_at": "2026-12-03T11:38:37Z",
+        "commits": 3,
+        "changed_files": 3,
+        "additions": 103,
+        "deletions": 4,
+        "display_url": "https://github.com/Thecool01/software-week14-group-work/pull/2",
+        "display_title": "Fix/duration feedback"
+      },
+      "url": "https://github.com/Thecool01/software-week14-group-work/pull/2",
+      "title": "Fix/duration feedback",
+      "diff": "@@ -52,7 +52,12 @@ describe('Common Contract Checker UI', () => {\n     expectResult('Unavailable', false, 'OVERLAP', /Overlaps existing booking: 13:00–14:00/);\n     change('Start Time', '15:00');\n     change('Duration in minutes', '121');\n-    expectResult('Validation Error', false, 'DURATION_LIMIT', 'Booking cannot be longer than 120 minutes.');\n+    expectResult(\n+      'Validation Error',\n+      false,\n+      'DURATION_LIMIT',\n+      'Booking cannot be longer than 120 minutes. You requested 121 minutes; shorten it by 1 minute.'\n+    );\n     change('Duration in minutes', '0');\n     expectResult('Validation Error', false, 'INVALID_INTERVAL', /End time must be later/);\n     change('Duration in minutes', '60');\n@@ -0,0 +1,88 @@\n+import { describe, it, expect } from 'vitest';\n+import { rooms } from '@/data/rooms';\n+import { checkAvailability, MAX_BOOKING_MINUTES, SIMULATED_NOW_MINUTES } from '@/lib/availability';\n+import { getExplanationReasonCode } from '@/lib/availabilityExplanation';\n+import { checkCommonAvailability } from '@/lib/commonAvailability';\n+import { timeInputToMinutes } from '@/lib/time';\n+\n+// Regression tests for Issue #3 / #4: feedback for durations around the 120-minute limit.\n+// Uses only the fictional fixtures; the simulated current time is 12:00.\n+const a101 = rooms.find((room) => room.id === 'room-a101')!;\n+const c310 = rooms.find((room) => room.id === 'room-c310')!;\n+const NOW = SIMULATED_NOW_MINUTES;\n+\n+/** \"HH:MM\" -> minutes after midnight, so test intervals read as clock times. */\n+const hm = (time: string): number => timeInputToMinutes(time);\n+\n+describe('Duration feedback (Issue #3 / #4)', () => {\n+  it('121 minutes: rejected with requested duration, limit and how much to shorten', () => {\n+    // 14:00–16:01 avoids every A101 booking, so the duration is the only reason.\n+    const result = checkAvailability(a101, hm('14:00'), hm('16:01'), NOW);\n+    expect(result.available).toBe(false);\n+    expect(result.reasons).toEqual([\n+      'Booking cannot be longer than 120 minutes. You requested 121 minutes; shorten it by 1 minute.',\n+    ]);\n+    expect(result.reason).toBe(result.reasons[0]);\n+  });\n+\n+  it('121 minutes: still maps to the DURATION_LIMIT reason code', () => {\n+    expect(getExplanationReasonCode(checkAvailability(a101, hm('14:00'), hm('16:01'), NOW))).toBe('DURATION_LIMIT');\n+    expect(checkCommonAvailability({ startTime: '14:00', duration: '121', blocked: false })).toEqual({\n+      available: false,\n+      reasonCode: 'DURATION_LIMIT',\n+      message: 'Booking cannot be longer than 120 minutes. You requested 121 minutes; shorten it by 1 minute.',\n+    });\n+  });\n+\n+  it('uses the plural form when more than one minute over the limit', () => {\n+    const result = checkAvailability(a101, hm('14:00'), hm('17:00'), NOW);\n+    expect(result.reasons[0]).toBe(\n+      'Booking cannot be longer than 120 minutes. You requested 180 minutes; shorten it by 60 minutes.'\n+    );\n+  });\n+\n+  it('120 minutes: still available with no duration message', () => {\n+    const result = checkAvailability(a101, hm('14:00'), hm('14:00') + MAX_BOOKING_MINUTES, NOW);\n+    expect(result.available).toBe(true);\n+    expect(result.reasons).toEqual([]);\n+    expect(result.reason).toBe('Room is available for the selected interval.');\n+  });\n+\n+  it('0 minutes: invalid interval message, not a duration message', () => {\n+    const result = checkAvailability(a101, hm('15:00'), hm('15:00'), NOW);\n+    expect(result.available).toBe(false);\n+    expect(getExplanationReasonCode(result)).toBe('INVALID_INTERVAL');\n+    expect(result.reasons.some((r) => r.startsWith('Booking cannot be longer'))).toBe(false);\n+  });\n+\n+  it('combined errors keep the documented priority: invalid interval before duration limit', () => {\n+    // 15:00 + 600 min ends past midnight AND is too long. The interval reason must stay\n+    // primary; the duration hint is still computed, but only as a secondary reason.\n+    const result = checkAvailability(a101, hm('15:00'), hm('15:00') + 600, NOW);\n+    expect(result.reasons[0]).toMatch(/^End time must be later/);\n+    expect(result.reasons[1]).toBe(\n+      'Booking cannot be longer than 120 minutes. You requested 600 minutes; shorten it by 480 minutes.'\n+    );\n+    expect(getExplanationReasonCode(result)).toBe('INVALID_INTERVAL');\n+    expect(checkCommonAvailability({ startTime: '15:00', duration: '600', blocked: false })).toMatchObject({\n+      available: false,\n+      reasonCode: 'INVALID_INTERVAL',\n+      message: result.reasons[0],\n+    });\n+  });\n+\n+  it('overlap, blocked room and adjacent intervals are unchanged', () => {\n+    expect(getExplanationReasonCode(checkAvailability(a101, hm('13:30'), hm('14:30'), NOW))).toBe('OVERLAP');\n+    expect(getExplanationReasonCode(checkAvailability(c310, hm('14:00'), hm('15:00'), NOW))).toBe('ROOM_BLOCKED');\n+    // Touching A101's 13:00–14:00 booking at both ends is allowed.\n+    expect(checkAvailability(a101, hm('14:00'), hm('15:00'), NOW).available).toBe(true);\n+    expect(checkAvailability(a101, hm('12:30'), hm('13:00'), NOW).available).toBe(true);\n+  });\n+\n+  it('does not change fixture bookings when rejecting a long request', () => {\n+    const before = JSON.stringify(rooms);\n+    checkAvailability(a101, hm('14:00'), hm('16:01'), NOW);\n+    checkAvailability(a101, hm('11:40'), hm('16:40'), NOW);\n+    expect(JSON.stringify(rooms)).toBe(before);\n+  });\n+});\n@@ -39,9 +39,15 @@ export function checkAvailability(\n     reasons.push('Start time must be after the current time.');\n   }\n \n-  // AC2: max duration\n-  if (end - start > MAX_BOOKING_MINUTES) {\n-    reasons.push(`Booking cannot be longer than ${MAX_BOOKING_MINUTES} minutes.`);\n+  // AC2: max duration. Keep the \"Booking cannot be longer\" prefix:\n+  // getExplanationReasonCode() maps it to DURATION_LIMIT.\n+  const duration = end - start;\n+  if (duration > MAX_BOOKING_MINUTES) {\n+    const excess = duration - MAX_BOOKING_MINUTES;\n+    reasons.push(\n+      `Booking cannot be longer than ${MAX_BOOKING_MINUTES} minutes. ` +\n+        `You requested ${duration} minutes; shorten it by ${excess} minute${excess === 1 ? '' : 's'}.`\n+    );\n   }\n \n   // AC3: room blocked",
+      "comments": [
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#discussion_r4783873030",
+          "body": "Question about combined errors: for 15:00 + 600 min the Common Contract Checker shows only the primary reason (`INVALID_INTERVAL`, \"End time must be ... within the same day\"), so the new \"shorten it by 480 minutes\" hint is never visible. I think that is OK because of the documented reason priority, but could you add one test that documents this case, so nobody \"fixes\" the order later by accident?",
+          "user": {
+            "login": "Mark6374",
+            "name": "Mark6374",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+            "id": 195855186
+          },
+          "id": 4783873030,
+          "pull_request_review_id": 6168685470,
+          "in_reply_to_id": null,
+          "created_at": "2026-12-03T11:17:49Z",
+          "updated_at": "2026-12-03T11:19:24Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": 50,
+          "start_line": 45,
+          "path": "src/lib/availability.ts",
+          "body_html": "<p dir=\"auto\">Question about combined errors: for 15:00 + 600 min the Common Contract Checker shows only the primary reason (<code class=\"notranslate\">INVALID_INTERVAL</code>, \"End time must be ... within the same day\"), so the new \"shorten it by 480 minutes\" hint is never visible. I think that is OK because of the documented reason priority, but could you add one test that documents this case, so nobody \"fixes\" the order later by accident?</p>"
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#discussion_r4783879270",
+          "body": "Small readability point: values like 840 / 961 / 1020 are hard to read. Named constants (e.g. `T14_00 = 14 * 60`) or a small `hm(\"14:00\")` helper would make the cases self-explanatory.",
+          "user": {
+            "login": "Mark6374",
+            "name": "Mark6374",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+            "id": 195855186
+          },
+          "id": 4783879270,
+          "pull_request_review_id": 6168685470,
+          "in_reply_to_id": null,
+          "created_at": "2026-12-03T11:18:21Z",
+          "updated_at": "2026-12-03T11:19:24Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": null,
+          "start_line": null,
+          "path": "src/lib/availability.duration-feedback.test.ts",
+          "body_html": "<p dir=\"auto\">Small readability point: values like 840 / 961 / 1020 are hard to read. Named constants (e.g. <code class=\"notranslate\">T14_00 = 14 * 60</code>) or a small <code class=\"notranslate\">hm(\"14:00\")</code> helper would make the cases self-explanatory.</p>"
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#pullrequestreview-6168685470",
+          "body": "**Review (role C): Request changes**\n\nThe code change is correct and focused. I ran the checks locally on aba2aa9: `npm test` 128/128, `npm run typecheck`, `npm run lint`, `npm run build` all pass. I also re-ran the new test file against the old `availability.ts` and got 3 failed / 4 passed, as stated. Keeping the `Booking cannot be longer` prefix (so `DURATION_LIMIT` still works) is a good call, and it is covered by a test.\n\n**1. Issue links (blocking).** `Closes #1` / `Closes #2` point to the wrong items: #1 is the agent-task PR and #2 is this PR itself. The issues now exist as **#3** (feedback message) and **#4** (regression test). Please change the description to `Closes #3` and `Closes #4`, so the issues close on merge and the issue → PR link for the evidence matrix is correct. (The commit messages also say `(#1)` / `(#2)`; no need to rewrite them, just keep it in mind for new commits.)\n\n**2. Combined errors** - see my comment on `availability.ts` lines 45-50 (a test that documents the priority case).\n\n**3. Readability of test values** - see my comment on the test file (optional).\n\n**4. Follow-up (optional, not for this PR):** `availabilityExplanation.ts:115` still says \"exceeds 120 minutes\" with a hard-coded 120. Maybe open a follow-up issue so the two texts don't drift apart.\n\nI'm requesting changes only because of point 1 - the review gate needs a clear issue linked to the PR. I'll approve once the links are fixed; point 2 is a small test addition, points 3-4 are optional.\n",
+          "user": {
+            "login": "Mark6374",
+            "name": "Mark6374",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+            "id": 195855186
+          },
+          "id": 6168685470,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-12-03T11:19:24Z",
+          "updated_at": null,
+          "review": "CHANGES_REQUESTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\"><strong>Review (role C): Request changes</strong></p>\n<p dir=\"auto\">The code change is correct and focused. I ran the checks locally on <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/Thecool01/software-week14-group-work/commit/aba2aa974624e027e5031595dc67afc644d1de56/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/commit/aba2aa974624e027e5031595dc67afc644d1de56\"><tt>aba2aa9</tt></a>: <code class=\"notranslate\">npm test</code> 128/128, <code class=\"notranslate\">npm run typecheck</code>, <code class=\"notranslate\">npm run lint</code>, <code class=\"notranslate\">npm run build</code> all pass. I also re-ran the new test file against the old <code class=\"notranslate\">availability.ts</code> and got 3 failed / 4 passed, as stated. Keeping the <code class=\"notranslate\">Booking cannot be longer</code> prefix (so <code class=\"notranslate\">DURATION_LIMIT</code> still works) is a good call, and it is covered by a test.</p>\n<p dir=\"auto\"><strong>1. Issue links (blocking).</strong> <code class=\"notranslate\">Closes #1</code> / <code class=\"notranslate\">Closes #2</code> point to the wrong items: <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6766943128\" data-permission-text=\"Title is private\" data-url=\"https://github.com/Thecool01/software-week14-group-work/issues/1\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/Thecool01/software-week14-group-work/pull/1/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/pull/1\">#1</a> is the agent-task PR and <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6766995032\" data-permission-text=\"Title is private\" data-url=\"https://github.com/Thecool01/software-week14-group-work/issues/2\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/Thecool01/software-week14-group-work/pull/2/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/pull/2\">#2</a> is this PR itself. The issues now exist as <strong><a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6767022658\" data-permission-text=\"Title is private\" data-url=\"https://github.com/Thecool01/software-week14-group-work/issues/3\" data-hovercard-type=\"issue\" data-hovercard-url=\"/Thecool01/software-week14-group-work/issues/3/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/issues/3\">#3</a></strong> (feedback message) and <strong><a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6767051811\" data-permission-text=\"Title is private\" data-url=\"https://github.com/Thecool01/software-week14-group-work/issues/4\" data-hovercard-type=\"issue\" data-hovercard-url=\"/Thecool01/software-week14-group-work/issues/4/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/issues/4\">#4</a></strong> (regression test). Please change the description to <code class=\"notranslate\">Closes #3</code> and <code class=\"notranslate\">Closes #4</code>, so the issues close on merge and the issue → PR link for the evidence matrix is correct. (The commit messages also say <code class=\"notranslate\">(#1)</code> / <code class=\"notranslate\">(#2)</code>; no need to rewrite them, just keep it in mind for new commits.)</p>\n<p dir=\"auto\"><strong>2. Combined errors</strong> - see my comment on <code class=\"notranslate\">availability.ts</code> lines 45-50 (a test that documents the priority case).</p>\n<p dir=\"auto\"><strong>3. Readability of test values</strong> - see my comment on the test file (optional).</p>\n<p dir=\"auto\"><strong>4. Follow-up (optional, not for this PR):</strong> <code class=\"notranslate\">availabilityExplanation.ts:115</code> still says \"exceeds 120 minutes\" with a hard-coded 120. Maybe open a follow-up issue so the two texts don't drift apart.</p>\n<p dir=\"auto\">I'm requesting changes only because of point 1 - the review gate needs a clear issue linked to the PR. I'll approve once the links are fixed; point 2 is a small test addition, points 3-4 are optional.</p>"
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#discussion_r4783991416",
+          "body": "Good catch, you're right. For 15:00 + 600 min the result is:\r\n\r\n- `reasons[0]`: `End time must be later than start time and within the same day (00:00–24:00).` → `INVALID_INTERVAL`\r\n- `reasons[1]`: `Booking cannot be longer than 120 minutes. You requested 600 minutes; shorten it by 480 minutes.`\r\n\r\nSo the hint is still computed but only as a secondary reason, which matches the documented priority (invalid interval before duration limit). I kept the order and added the test `combined errors keep the documented priority: invalid interval before duration limit` in `5830401`. It checks `reasons[0]`, `reasons[1]`, the `INVALID_INTERVAL` code and the Common Contract Checker result, so changing the order would break it.\r\n",
+          "user": {
+            "login": "xlebur",
+            "name": "xlebur",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+            "id": 153486796
+          },
+          "id": 4783991416,
+          "pull_request_review_id": 6168844228,
+          "in_reply_to_id": 4783873030,
+          "created_at": "2026-12-03T11:27:58Z",
+          "updated_at": "2026-12-03T11:28:35Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": 50,
+          "start_line": 45,
+          "path": "src/lib/availability.ts",
+          "body_html": "<p dir=\"auto\">Good catch, you're right. For 15:00 + 600 min the result is:</p>\n<ul dir=\"auto\">\n<li><code class=\"notranslate\">reasons[0]</code>: <code class=\"notranslate\">End time must be later than start time and within the same day (00:00–24:00).</code> → <code class=\"notranslate\">INVALID_INTERVAL</code></li>\n<li><code class=\"notranslate\">reasons[1]</code>: <code class=\"notranslate\">Booking cannot be longer than 120 minutes. You requested 600 minutes; shorten it by 480 minutes.</code></li>\n</ul>\n<p dir=\"auto\">So the hint is still computed but only as a secondary reason, which matches the documented priority (invalid interval before duration limit). I kept the order and added the test <code class=\"notranslate\">combined errors keep the documented priority: invalid interval before duration limit</code> in <code class=\"notranslate\">5830401</code>. It checks <code class=\"notranslate\">reasons[0]</code>, <code class=\"notranslate\">reasons[1]</code>, the <code class=\"notranslate\">INVALID_INTERVAL</code> code and the Common Contract Checker result, so changing the order would break it.</p>"
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#pullrequestreview-6168844228",
+          "body": "",
+          "user": {
+            "login": "xlebur",
+            "name": "xlebur",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+            "id": 153486796
+          },
+          "id": 6168844228,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-12-03T11:27:58Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#discussion_r4784002889",
+          "body": "Agreed, done in `5830401`. I added a small `hm(\"HH:MM\")` helper that reuses the existing `timeInputToMinutes()` from `time.ts` (no new conversion logic), so the cases now read `hm('14:00')`, `hm('16:01')`, `hm('17:00')` and so on. The assertions are unchanged.",
+          "user": {
+            "login": "xlebur",
+            "name": "xlebur",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+            "id": 153486796
+          },
+          "id": 4784002889,
+          "pull_request_review_id": 6168858533,
+          "in_reply_to_id": 4783879270,
+          "created_at": "2026-12-03T11:28:58Z",
+          "updated_at": "2026-12-03T11:28:58Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": null,
+          "start_line": null,
+          "path": "src/lib/availability.duration-feedback.test.ts",
+          "body_html": "<p dir=\"auto\">Agreed, done in <code class=\"notranslate\">5830401</code>. I added a small <code class=\"notranslate\">hm(\"HH:MM\")</code> helper that reuses the existing <code class=\"notranslate\">timeInputToMinutes()</code> from <code class=\"notranslate\">time.ts</code> (no new conversion logic), so the cases now read <code class=\"notranslate\">hm('14:00')</code>, <code class=\"notranslate\">hm('16:01')</code>, <code class=\"notranslate\">hm('17:00')</code> and so on. The assertions are unchanged.</p>"
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#pullrequestreview-6168858533",
+          "body": "",
+          "user": {
+            "login": "xlebur",
+            "name": "xlebur",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+            "id": 153486796
+          },
+          "id": 6168858533,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-12-03T11:28:58Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#issuecomment-7376767294",
+          "body": "Thanks for the careful review and for re-running the regression check against the old code.\r\n\r\n1. **Issue links (blocking)**: fixed. The description now says `Closes #3` / `Closes #4`. The table and test evidence are updated too. The old commits keep `(#1)` / `(#2)` as you suggested; the new commit `5830401` references `#4`.\r\n2. **Combined errors**: added the test, see the reply on `availability.ts`.\r\n3. **Readability**: done, see the reply on the test file.\r\n4. **Follow-up for `availabilityExplanation.ts:115`**: agreed, keeping it out of this PR to keep the diff focused. I'll open a follow-up issue: \"Use MAX_BOOKING_MINUTES in the DURATION_LIMIT mock explanation\".\r\n\r\nRe-checked on `5830401`: `npm test` 129/129, `npm run typecheck`, `npm run lint` and `npm run build` all pass. Ready for another look.",
+          "user": {
+            "login": "xlebur",
+            "name": "xlebur",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+            "id": 153486796
+          },
+          "id": 7376767294,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-12-03T11:29:12Z",
+          "updated_at": "2026-12-03T11:29:12Z",
+          "review": null,
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">Thanks for the careful review and for re-running the regression check against the old code.</p>\n<ol dir=\"auto\">\n<li><strong>Issue links (blocking)</strong>: fixed. The description now says <code class=\"notranslate\">Closes #3</code> / <code class=\"notranslate\">Closes #4</code>. The table and test evidence are updated too. The old commits keep <code class=\"notranslate\">(#1)</code> / <code class=\"notranslate\">(#2)</code> as you suggested; the new commit <code class=\"notranslate\">5830401</code> references <code class=\"notranslate\">#4</code>.</li>\n<li><strong>Combined errors</strong>: added the test, see the reply on <code class=\"notranslate\">availability.ts</code>.</li>\n<li><strong>Readability</strong>: done, see the reply on the test file.</li>\n<li><strong>Follow-up for <code class=\"notranslate\">availabilityExplanation.ts:115</code></strong>: agreed, keeping it out of this PR to keep the diff focused. I'll open a follow-up issue: \"Use MAX_BOOKING_MINUTES in the DURATION_LIMIT mock explanation\".</li>\n</ol>\n<p dir=\"auto\">Re-checked on <code class=\"notranslate\">5830401</code>: <code class=\"notranslate\">npm test</code> 129/129, <code class=\"notranslate\">npm run typecheck</code>, <code class=\"notranslate\">npm run lint</code> and <code class=\"notranslate\">npm run build</code> all pass. Ready for another look.</p>"
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#pullrequestreview-6168914081",
+          "body": "Re-checked 5830401: all four points are addressed. `Closes #3` / `Closes #4` are correct and the PR is linked to both issues; the new test documents the reason priority for combined errors; `hm()` makes the cases readable; the follow-up for `availabilityExplanation.ts:115` is fine as a separate issue. Production code is unchanged since my first review. `npm test` 129/129, typecheck, lint and build pass. Minor note: with the new combined-errors test, the file against the old `availability.ts` now gives 4 failed / 4 passed (the description still says 3 / 4), not blocking. Approving.",
+          "user": {
+            "login": "Mark6374",
+            "name": "Mark6374",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+            "id": 195855186
+          },
+          "id": 6168914081,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-12-03T11:33:17Z",
+          "updated_at": null,
+          "review": "APPROVED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">Re-checked <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/Thecool01/software-week14-group-work/commit/58304013c18529ceb7bb3f990628b01dbb59afb1/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/commit/58304013c18529ceb7bb3f990628b01dbb59afb1\"><tt>5830401</tt></a>: all four points are addressed. <code class=\"notranslate\">Closes #3</code> / <code class=\"notranslate\">Closes #4</code> are correct and the PR is linked to both issues; the new test documents the reason priority for combined errors; <code class=\"notranslate\">hm()</code> makes the cases readable; the follow-up for <code class=\"notranslate\">availabilityExplanation.ts:115</code> is fine as a separate issue. Production code is unchanged since my first review. <code class=\"notranslate\">npm test</code> 129/129, typecheck, lint and build pass. Minor note: with the new combined-errors test, the file against the old <code class=\"notranslate\">availability.ts</code> now gives 4 failed / 4 passed (the description still says 3 / 4), not blocking. Approving.</p>"
+        }
+      ],
+      "display_url": "https://github.com/Thecool01/software-week14-group-work/pull/2",
+      "display_title": "Fix/duration feedback"
+    },
+    "isError": false
+  },
+  "pr2_comments": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "comments": [
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#discussion_r4783873030",
+          "body": "Question about combined errors: for 15:00 + 600 min the Common Contract Checker shows only the primary reason (`INVALID_INTERVAL`, \"End time must be ... within the same day\"), so the new \"shorten it by 480 minutes\" hint is never visible. I think that is OK because of the documented reason priority, but could you add one test that documents this case, so nobody \"fixes\" the order later by accident?",
+          "user": {
+            "login": "Mark6374",
+            "name": "Mark6374",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+            "id": 195855186
+          },
+          "id": 4783873030,
+          "pull_request_review_id": 6168685470,
+          "in_reply_to_id": null,
+          "created_at": "2026-12-03T11:17:49Z",
+          "updated_at": "2026-12-03T11:19:24Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": 50,
+          "start_line": 45,
+          "path": "src/lib/availability.ts",
+          "body_html": "<p dir=\"auto\">Question about combined errors: for 15:00 + 600 min the Common Contract Checker shows only the primary reason (<code class=\"notranslate\">INVALID_INTERVAL</code>, \"End time must be ... within the same day\"), so the new \"shorten it by 480 minutes\" hint is never visible. I think that is OK because of the documented reason priority, but could you add one test that documents this case, so nobody \"fixes\" the order later by accident?</p>"
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#discussion_r4783879270",
+          "body": "Small readability point: values like 840 / 961 / 1020 are hard to read. Named constants (e.g. `T14_00 = 14 * 60`) or a small `hm(\"14:00\")` helper would make the cases self-explanatory.",
+          "user": {
+            "login": "Mark6374",
+            "name": "Mark6374",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+            "id": 195855186
+          },
+          "id": 4783879270,
+          "pull_request_review_id": 6168685470,
+          "in_reply_to_id": null,
+          "created_at": "2026-12-03T11:18:21Z",
+          "updated_at": "2026-12-03T11:19:24Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": null,
+          "start_line": null,
+          "path": "src/lib/availability.duration-feedback.test.ts",
+          "body_html": "<p dir=\"auto\">Small readability point: values like 840 / 961 / 1020 are hard to read. Named constants (e.g. <code class=\"notranslate\">T14_00 = 14 * 60</code>) or a small <code class=\"notranslate\">hm(\"14:00\")</code> helper would make the cases self-explanatory.</p>"
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#pullrequestreview-6168685470",
+          "body": "**Review (role C): Request changes**\n\nThe code change is correct and focused. I ran the checks locally on aba2aa9: `npm test` 128/128, `npm run typecheck`, `npm run lint`, `npm run build` all pass. I also re-ran the new test file against the old `availability.ts` and got 3 failed / 4 passed, as stated. Keeping the `Booking cannot be longer` prefix (so `DURATION_LIMIT` still works) is a good call, and it is covered by a test.\n\n**1. Issue links (blocking).** `Closes #1` / `Closes #2` point to the wrong items: #1 is the agent-task PR and #2 is this PR itself. The issues now exist as **#3** (feedback message) and **#4** (regression test). Please change the description to `Closes #3` and `Closes #4`, so the issues close on merge and the issue → PR link for the evidence matrix is correct. (The commit messages also say `(#1)` / `(#2)`; no need to rewrite them, just keep it in mind for new commits.)\n\n**2. Combined errors** - see my comment on `availability.ts` lines 45-50 (a test that documents the priority case).\n\n**3. Readability of test values** - see my comment on the test file (optional).\n\n**4. Follow-up (optional, not for this PR):** `availabilityExplanation.ts:115` still says \"exceeds 120 minutes\" with a hard-coded 120. Maybe open a follow-up issue so the two texts don't drift apart.\n\nI'm requesting changes only because of point 1 - the review gate needs a clear issue linked to the PR. I'll approve once the links are fixed; point 2 is a small test addition, points 3-4 are optional.\n",
+          "user": {
+            "login": "Mark6374",
+            "name": "Mark6374",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+            "id": 195855186
+          },
+          "id": 6168685470,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-12-03T11:19:24Z",
+          "updated_at": null,
+          "review": "CHANGES_REQUESTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\"><strong>Review (role C): Request changes</strong></p>\n<p dir=\"auto\">The code change is correct and focused. I ran the checks locally on <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/Thecool01/software-week14-group-work/commit/aba2aa974624e027e5031595dc67afc644d1de56/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/commit/aba2aa974624e027e5031595dc67afc644d1de56\"><tt>aba2aa9</tt></a>: <code class=\"notranslate\">npm test</code> 128/128, <code class=\"notranslate\">npm run typecheck</code>, <code class=\"notranslate\">npm run lint</code>, <code class=\"notranslate\">npm run build</code> all pass. I also re-ran the new test file against the old <code class=\"notranslate\">availability.ts</code> and got 3 failed / 4 passed, as stated. Keeping the <code class=\"notranslate\">Booking cannot be longer</code> prefix (so <code class=\"notranslate\">DURATION_LIMIT</code> still works) is a good call, and it is covered by a test.</p>\n<p dir=\"auto\"><strong>1. Issue links (blocking).</strong> <code class=\"notranslate\">Closes #1</code> / <code class=\"notranslate\">Closes #2</code> point to the wrong items: <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6766943128\" data-permission-text=\"Title is private\" data-url=\"https://github.com/Thecool01/software-week14-group-work/issues/1\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/Thecool01/software-week14-group-work/pull/1/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/pull/1\">#1</a> is the agent-task PR and <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6766995032\" data-permission-text=\"Title is private\" data-url=\"https://github.com/Thecool01/software-week14-group-work/issues/2\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/Thecool01/software-week14-group-work/pull/2/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/pull/2\">#2</a> is this PR itself. The issues now exist as <strong><a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6767022658\" data-permission-text=\"Title is private\" data-url=\"https://github.com/Thecool01/software-week14-group-work/issues/3\" data-hovercard-type=\"issue\" data-hovercard-url=\"/Thecool01/software-week14-group-work/issues/3/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/issues/3\">#3</a></strong> (feedback message) and <strong><a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6767051811\" data-permission-text=\"Title is private\" data-url=\"https://github.com/Thecool01/software-week14-group-work/issues/4\" data-hovercard-type=\"issue\" data-hovercard-url=\"/Thecool01/software-week14-group-work/issues/4/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/issues/4\">#4</a></strong> (regression test). Please change the description to <code class=\"notranslate\">Closes #3</code> and <code class=\"notranslate\">Closes #4</code>, so the issues close on merge and the issue → PR link for the evidence matrix is correct. (The commit messages also say <code class=\"notranslate\">(#1)</code> / <code class=\"notranslate\">(#2)</code>; no need to rewrite them, just keep it in mind for new commits.)</p>\n<p dir=\"auto\"><strong>2. Combined errors</strong> - see my comment on <code class=\"notranslate\">availability.ts</code> lines 45-50 (a test that documents the priority case).</p>\n<p dir=\"auto\"><strong>3. Readability of test values</strong> - see my comment on the test file (optional).</p>\n<p dir=\"auto\"><strong>4. Follow-up (optional, not for this PR):</strong> <code class=\"notranslate\">availabilityExplanation.ts:115</code> still says \"exceeds 120 minutes\" with a hard-coded 120. Maybe open a follow-up issue so the two texts don't drift apart.</p>\n<p dir=\"auto\">I'm requesting changes only because of point 1 - the review gate needs a clear issue linked to the PR. I'll approve once the links are fixed; point 2 is a small test addition, points 3-4 are optional.</p>"
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#discussion_r4783991416",
+          "body": "Good catch, you're right. For 15:00 + 600 min the result is:\r\n\r\n- `reasons[0]`: `End time must be later than start time and within the same day (00:00–24:00).` → `INVALID_INTERVAL`\r\n- `reasons[1]`: `Booking cannot be longer than 120 minutes. You requested 600 minutes; shorten it by 480 minutes.`\r\n\r\nSo the hint is still computed but only as a secondary reason, which matches the documented priority (invalid interval before duration limit). I kept the order and added the test `combined errors keep the documented priority: invalid interval before duration limit` in `5830401`. It checks `reasons[0]`, `reasons[1]`, the `INVALID_INTERVAL` code and the Common Contract Checker result, so changing the order would break it.\r\n",
+          "user": {
+            "login": "xlebur",
+            "name": "xlebur",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+            "id": 153486796
+          },
+          "id": 4783991416,
+          "pull_request_review_id": 6168844228,
+          "in_reply_to_id": 4783873030,
+          "created_at": "2026-12-03T11:27:58Z",
+          "updated_at": "2026-12-03T11:28:35Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": 50,
+          "start_line": 45,
+          "path": "src/lib/availability.ts",
+          "body_html": "<p dir=\"auto\">Good catch, you're right. For 15:00 + 600 min the result is:</p>\n<ul dir=\"auto\">\n<li><code class=\"notranslate\">reasons[0]</code>: <code class=\"notranslate\">End time must be later than start time and within the same day (00:00–24:00).</code> → <code class=\"notranslate\">INVALID_INTERVAL</code></li>\n<li><code class=\"notranslate\">reasons[1]</code>: <code class=\"notranslate\">Booking cannot be longer than 120 minutes. You requested 600 minutes; shorten it by 480 minutes.</code></li>\n</ul>\n<p dir=\"auto\">So the hint is still computed but only as a secondary reason, which matches the documented priority (invalid interval before duration limit). I kept the order and added the test <code class=\"notranslate\">combined errors keep the documented priority: invalid interval before duration limit</code> in <code class=\"notranslate\">5830401</code>. It checks <code class=\"notranslate\">reasons[0]</code>, <code class=\"notranslate\">reasons[1]</code>, the <code class=\"notranslate\">INVALID_INTERVAL</code> code and the Common Contract Checker result, so changing the order would break it.</p>"
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#pullrequestreview-6168844228",
+          "body": "",
+          "user": {
+            "login": "xlebur",
+            "name": "xlebur",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+            "id": 153486796
+          },
+          "id": 6168844228,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-12-03T11:27:58Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#discussion_r4784002889",
+          "body": "Agreed, done in `5830401`. I added a small `hm(\"HH:MM\")` helper that reuses the existing `timeInputToMinutes()` from `time.ts` (no new conversion logic), so the cases now read `hm('14:00')`, `hm('16:01')`, `hm('17:00')` and so on. The assertions are unchanged.",
+          "user": {
+            "login": "xlebur",
+            "name": "xlebur",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+            "id": 153486796
+          },
+          "id": 4784002889,
+          "pull_request_review_id": 6168858533,
+          "in_reply_to_id": 4783879270,
+          "created_at": "2026-12-03T11:28:58Z",
+          "updated_at": "2026-12-03T11:28:58Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": null,
+          "start_line": null,
+          "path": "src/lib/availability.duration-feedback.test.ts",
+          "body_html": "<p dir=\"auto\">Agreed, done in <code class=\"notranslate\">5830401</code>. I added a small <code class=\"notranslate\">hm(\"HH:MM\")</code> helper that reuses the existing <code class=\"notranslate\">timeInputToMinutes()</code> from <code class=\"notranslate\">time.ts</code> (no new conversion logic), so the cases now read <code class=\"notranslate\">hm('14:00')</code>, <code class=\"notranslate\">hm('16:01')</code>, <code class=\"notranslate\">hm('17:00')</code> and so on. The assertions are unchanged.</p>"
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#pullrequestreview-6168858533",
+          "body": "",
+          "user": {
+            "login": "xlebur",
+            "name": "xlebur",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+            "id": 153486796
+          },
+          "id": 6168858533,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-12-03T11:28:58Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#issuecomment-7376767294",
+          "body": "Thanks for the careful review and for re-running the regression check against the old code.\r\n\r\n1. **Issue links (blocking)**: fixed. The description now says `Closes #3` / `Closes #4`. The table and test evidence are updated too. The old commits keep `(#1)` / `(#2)` as you suggested; the new commit `5830401` references `#4`.\r\n2. **Combined errors**: added the test, see the reply on `availability.ts`.\r\n3. **Readability**: done, see the reply on the test file.\r\n4. **Follow-up for `availabilityExplanation.ts:115`**: agreed, keeping it out of this PR to keep the diff focused. I'll open a follow-up issue: \"Use MAX_BOOKING_MINUTES in the DURATION_LIMIT mock explanation\".\r\n\r\nRe-checked on `5830401`: `npm test` 129/129, `npm run typecheck`, `npm run lint` and `npm run build` all pass. Ready for another look.",
+          "user": {
+            "login": "xlebur",
+            "name": "xlebur",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+            "id": 153486796
+          },
+          "id": 7376767294,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-12-03T11:29:12Z",
+          "updated_at": "2026-12-03T11:29:12Z",
+          "review": null,
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">Thanks for the careful review and for re-running the regression check against the old code.</p>\n<ol dir=\"auto\">\n<li><strong>Issue links (blocking)</strong>: fixed. The description now says <code class=\"notranslate\">Closes #3</code> / <code class=\"notranslate\">Closes #4</code>. The table and test evidence are updated too. The old commits keep <code class=\"notranslate\">(#1)</code> / <code class=\"notranslate\">(#2)</code> as you suggested; the new commit <code class=\"notranslate\">5830401</code> references <code class=\"notranslate\">#4</code>.</li>\n<li><strong>Combined errors</strong>: added the test, see the reply on <code class=\"notranslate\">availability.ts</code>.</li>\n<li><strong>Readability</strong>: done, see the reply on the test file.</li>\n<li><strong>Follow-up for <code class=\"notranslate\">availabilityExplanation.ts:115</code></strong>: agreed, keeping it out of this PR to keep the diff focused. I'll open a follow-up issue: \"Use MAX_BOOKING_MINUTES in the DURATION_LIMIT mock explanation\".</li>\n</ol>\n<p dir=\"auto\">Re-checked on <code class=\"notranslate\">5830401</code>: <code class=\"notranslate\">npm test</code> 129/129, <code class=\"notranslate\">npm run typecheck</code>, <code class=\"notranslate\">npm run lint</code> and <code class=\"notranslate\">npm run build</code> all pass. Ready for another look.</p>"
+        },
+        {
+          "url": "https://github.com/Thecool01/software-week14-group-work/pull/2#pullrequestreview-6168914081",
+          "body": "Re-checked 5830401: all four points are addressed. `Closes #3` / `Closes #4` are correct and the PR is linked to both issues; the new test documents the reason priority for combined errors; `hm()` makes the cases readable; the follow-up for `availabilityExplanation.ts:115` is fine as a separate issue. Production code is unchanged since my first review. `npm test` 129/129, typecheck, lint and build pass. Minor note: with the new combined-errors test, the file against the old `availability.ts` now gives 4 failed / 4 passed (the description still says 3 / 4), not blocking. Approving.",
+          "user": {
+            "login": "Mark6374",
+            "name": "Mark6374",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+            "id": 195855186
+          },
+          "id": 6168914081,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2026-12-03T11:33:17Z",
+          "updated_at": null,
+          "review": "APPROVED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": "<p dir=\"auto\">Re-checked <a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/Thecool01/software-week14-group-work/commit/58304013c18529ceb7bb3f990628b01dbb59afb1/hovercard\" href=\"https://github.com/Thecool01/software-week14-group-work/commit/58304013c18529ceb7bb3f990628b01dbb59afb1\"><tt>5830401</tt></a>: all four points are addressed. <code class=\"notranslate\">Closes #3</code> / <code class=\"notranslate\">Closes #4</code> are correct and the PR is linked to both issues; the new test documents the reason priority for combined errors; <code class=\"notranslate\">hm()</code> makes the cases readable; the follow-up for <code class=\"notranslate\">availabilityExplanation.ts:115</code> is fine as a separate issue. Production code is unchanged since my first review. <code class=\"notranslate\">npm test</code> 129/129, typecheck, lint and build pass. Minor note: with the new combined-errors test, the file against the old <code class=\"notranslate\">availability.ts</code> now gives 4 failed / 4 passed (the description still says 3 / 4), not blocking. Approving.</p>"
+        }
+      ],
+      "url": "https://github.com/Thecool01/software-week14-group-work/pull/2",
+      "title": "Thecool01/software-week14-group-work PR #2 comments",
+      "display_url": "https://github.com/Thecool01/software-week14-group-work/pull/2",
+      "display_title": "Thecool01/software-week14-group-work PR #2 comments"
+    },
+    "isError": false
+  },
+  "pr2_reviews": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "reviews": [
+        {
+          "id": "PRR_kwDOWFWXbs8AAAABb66rng",
+          "state": "CHANGES_REQUESTED",
+          "body": "**Review (role C): Request changes**\n\nThe code change is correct and focused. I ran the checks locally on aba2aa9: `npm test` 128/128, `npm run typecheck`, `npm run lint`, `npm run build` all pass. I also re-ran the new test file against the old `availability.ts` and got 3 failed / 4 passed, as stated. Keeping the `Booking cannot be longer` prefix (so `DURATION_LIMIT` still works) is a good call, and it is covered by a test.\n\n**1. Issue links (blocking).** `Closes #1` / `Closes #2` point to the wrong items: #1 is the agent-task PR and #2 is this PR itself. The issues now exist as **#3** (feedback message) and **#4** (regression test). Please change the description to `Closes #3` and `Closes #4`, so the issues close on merge and the issue → PR link for the evidence matrix is correct. (The commit messages also say `(#1)` / `(#2)`; no need to rewrite them, just keep it in mind for new commits.)\n\n**2. Combined errors** - see my comment on `availability.ts` lines 45-50 (a test that documents the priority case).\n\n**3. Readability of test values** - see my comment on the test file (optional).\n\n**4. Follow-up (optional, not for this PR):** `availabilityExplanation.ts:115` still says \"exceeds 120 minutes\" with a hard-coded 120. Maybe open a follow-up issue so the two texts don't drift apart.\n\nI'm requesting changes only because of point 1 - the review gate needs a clear issue linked to the PR. I'll approve once the links are fixed; point 2 is a small test addition, points 3-4 are optional.\n",
+          "submitted_at": "2026-12-03T11:19:24Z",
+          "author": {
+            "login": "Mark6374",
+            "name": "Mark6374",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+            "id": null
+          }
+        },
+        {
+          "id": "PRR_kwDOWFWXbs8AAAABb7EXxA",
+          "state": "COMMENTED",
+          "body": "",
+          "submitted_at": "2026-12-03T11:27:58Z",
+          "author": {
+            "login": "xlebur",
+            "name": "xlebur",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+            "id": null
+          }
+        },
+        {
+          "id": "PRR_kwDOWFWXbs8AAAABb7FPpQ",
+          "state": "COMMENTED",
+          "body": "",
+          "submitted_at": "2026-12-03T11:28:58Z",
+          "author": {
+            "login": "xlebur",
+            "name": "xlebur",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+            "id": null
+          }
+        },
+        {
+          "id": "PRR_kwDOWFWXbs8AAAABb7IooQ",
+          "state": "APPROVED",
+          "body": "Re-checked 5830401: all four points are addressed. `Closes #3` / `Closes #4` are correct and the PR is linked to both issues; the new test documents the reason priority for combined errors; `hm()` makes the cases readable; the follow-up for `availabilityExplanation.ts:115` is fine as a separate issue. Production code is unchanged since my first review. `npm test` 129/129, typecheck, lint and build pass. Minor note: with the new combined-errors test, the file against the old `availability.ts` now gives 4 failed / 4 passed (the description still says 3 / 4), not blocking. Approving.",
+          "submitted_at": "2026-12-03T11:33:17Z",
+          "author": {
+            "login": "Mark6374",
+            "name": "Mark6374",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+            "id": null
+          }
+        }
+      ]
+    },
+    "isError": false
+  },
+  "pr2_threads": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "review_threads": [
+        {
+          "id": "PRRT_kwDOWFWXbs6_HnWZ",
+          "is_resolved": false,
+          "is_outdated": false,
+          "head_sha": "58304013c18529ceb7bb3f990628b01dbb59afb1",
+          "path": "src/lib/availability.ts",
+          "line": 50,
+          "diff_side": "RIGHT",
+          "start_line": 45,
+          "start_diff_side": "RIGHT",
+          "original_line": 50,
+          "original_start_line": 45,
+          "resolved_by": null,
+          "comments": [
+            {
+              "id": "PRRC_kwDOWFWXbs8AAAABHSQcBg",
+              "database_id": 4783873030,
+              "body": "Question about combined errors: for 15:00 + 600 min the Common Contract Checker shows only the primary reason (`INVALID_INTERVAL`, \"End time must be ... within the same day\"), so the new \"shorten it by 480 minutes\" hint is never visible. I think that is OK because of the documented reason priority, but could you add one test that documents this case, so nobody \"fixes\" the order later by accident?",
+              "created_at": "2026-12-03T11:17:49Z",
+              "updated_at": "2026-12-03T11:19:24Z",
+              "author": {
+                "login": "Mark6374",
+                "name": "Mark6374",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+                "id": null
+              },
+              "viewer_did_author": false
+            },
+            {
+              "id": "PRRC_kwDOWFWXbs8AAAABHSXqeA",
+              "database_id": 4783991416,
+              "body": "Good catch, you're right. For 15:00 + 600 min the result is:\r\n\r\n- `reasons[0]`: `End time must be later than start time and within the same day (00:00–24:00).` → `INVALID_INTERVAL`\r\n- `reasons[1]`: `Booking cannot be longer than 120 minutes. You requested 600 minutes; shorten it by 480 minutes.`\r\n\r\nSo the hint is still computed but only as a secondary reason, which matches the documented priority (invalid interval before duration limit). I kept the order and added the test `combined errors keep the documented priority: invalid interval before duration limit` in `5830401`. It checks `reasons[0]`, `reasons[1]`, the `INVALID_INTERVAL` code and the Common Contract Checker result, so changing the order would break it.\r\n",
+              "created_at": "2026-12-03T11:27:58Z",
+              "updated_at": "2026-12-03T11:28:35Z",
+              "author": {
+                "login": "xlebur",
+                "name": "xlebur",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+                "id": null
+              },
+              "viewer_did_author": false
+            }
+          ]
+        },
+        {
+          "id": "PRRT_kwDOWFWXbs6_HoQ6",
+          "is_resolved": false,
+          "is_outdated": true,
+          "head_sha": "58304013c18529ceb7bb3f990628b01dbb59afb1",
+          "path": "src/lib/availability.duration-feedback.test.ts",
+          "line": null,
+          "diff_side": "RIGHT",
+          "start_line": null,
+          "start_diff_side": null,
+          "original_line": 16,
+          "original_start_line": null,
+          "resolved_by": null,
+          "comments": [
+            {
+              "id": "PRRC_kwDOWFWXbs8AAAABHSQ0Zg",
+              "database_id": 4783879270,
+              "body": "Small readability point: values like 840 / 961 / 1020 are hard to read. Named constants (e.g. `T14_00 = 14 * 60`) or a small `hm(\"14:00\")` helper would make the cases self-explanatory.",
+              "created_at": "2026-12-03T11:18:21Z",
+              "updated_at": "2026-12-03T11:19:24Z",
+              "author": {
+                "login": "Mark6374",
+                "name": "Mark6374",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/195855186?v=4",
+                "id": null
+              },
+              "viewer_did_author": false
+            },
+            {
+              "id": "PRRC_kwDOWFWXbs8AAAABHSYXSQ",
+              "database_id": 4784002889,
+              "body": "Agreed, done in `5830401`. I added a small `hm(\"HH:MM\")` helper that reuses the existing `timeInputToMinutes()` from `time.ts` (no new conversion logic), so the cases now read `hm('14:00')`, `hm('16:01')`, `hm('17:00')` and so on. The assertions are unchanged.",
+              "created_at": "2026-12-03T11:28:58Z",
+              "updated_at": "2026-12-03T11:28:58Z",
+              "author": {
+                "login": "xlebur",
+                "name": "xlebur",
+                "email": null,
+                "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+                "id": null
+              },
+              "viewer_did_author": false
+            }
+          ]
+        }
+      ]
+    },
+    "isError": false
+  },
+  "issue3": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "issue": {
+        "id": 6767022658,
+        "url": "https://github.com/Thecool01/software-week14-group-work/issues/3",
+        "title": "Improve validation feedback for booking durations exceeding 120 minutes",
+        "issue_number": 3,
+        "body": "## Problem\n\nThe Smart Campus Room Availability Checker currently displays the following message when a booking request exceeds 120 minutes:\n\n\"Booking cannot be longer than 120 minutes.\"\n\nThe message communicates the maximum duration but does not display the actual requested duration.\n\n## Steps to Reproduce\n\n1. Open the Smart Campus application.\n2. Switch to Common Contract Checker.\n3. Enter 15:00 as the start time.\n4. Enter 121 as the booking duration.\n5. Observe the validation feedback.\n\n## Expected Behavior\n\nThe validation message should clearly communicate both the maximum allowed duration and the actual requested duration.\n\nExample:\n\n\"Booking cannot be longer than 120 minutes. Your requested duration is 121 minutes.\"\n\n## Acceptance Criteria\n\n- [ ] Requests exceeding 120 minutes remain invalid.\n- [ ] The message clearly communicates the maximum duration of 120 minutes.\n- [ ] The message includes the actual requested duration.\n- [ ] The DURATION_LIMIT reason code remains unchanged.\n- [ ] Existing booking decisions remain unchanged.\n- [ ] Existing fictional room and booking data remain unchanged.\n- [ ] All required automated tests pass.\n\n## Scope\n\nOnly focused validation-message changes are permitted. No unrelated refactoring, dependency upgrades, or changes to booking rules are allowed.\n\n## Related Issue\n\nRegression testing for the improved 121-minute validation feedback.",
+        "state": "closed",
+        "user": {
+          "login": "Thecool01",
+          "name": "Thecool01",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/73880760?v=4",
+          "id": 73880760
+        },
+        "assignees": [
+          {
+            "login": "xlebur",
+            "name": "xlebur",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+            "id": 153486796
+          }
+        ],
+        "labels": [
+          {
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          }
+        ],
+        "milestone": null,
+        "state_reason": "completed",
+        "comments": 0,
+        "created_at": "2026-12-03T11:07:46Z",
+        "updated_at": "2026-12-03T11:38:42Z",
+        "closed_at": "2026-12-03T11:38:42Z",
+        "display_url": "https://github.com/Thecool01/software-week14-group-work/issues/3",
+        "display_title": "Improve validation feedback for booking durations exceeding 120 minutes"
+      },
+      "url": "https://github.com/Thecool01/software-week14-group-work/issues/3",
+      "title": "Improve validation feedback for booking durations exceeding 120 minutes",
+      "display_url": "https://github.com/Thecool01/software-week14-group-work/issues/3",
+      "display_title": "Improve validation feedback for booking durations exceeding 120 minutes"
+    },
+    "isError": false
+  },
+  "issue4": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "issue": {
+        "id": 6767051811,
+        "url": "https://github.com/Thecool01/software-week14-group-work/issues/4",
+        "title": "Add regression coverage for improved 121-minute duration feedback",
+        "issue_number": 4,
+        "body": "## Problem\n\nThe existing Smart Campus test suite already contains duration-limit validation tests. Additional regression coverage is required to verify the improved validation feedback introduced in Issue #1.\n\n## Expected Behavior\n\nA 121-minute booking request must remain invalid and display clear feedback containing both the maximum allowed duration and the actual requested duration.\n\n## Acceptance Criteria\n\n- [ ] Add a focused regression test for a 121-minute booking request.\n- [ ] Verify that the availability result remains false.\n- [ ] Verify that the DURATION_LIMIT reason code remains unchanged.\n- [ ] Verify that the message contains the maximum duration of 120 minutes and the requested duration of 121 minutes.\n- [ ] Verify that zero-duration requests remain invalid.\n- [ ] Verify that exactly 120 minutes remains valid when all other availability conditions are satisfied.\n- [ ] Retest overlapping bookings, blocked rooms, and adjacent intervals.\n- [ ] Confirm that existing fictional booking data remains unchanged.\n- [ ] Run the complete automated test suite and record the results.\n\n## Baseline Evidence\n\n- 12 out of 12 test files passed.\n- 121 out of 121 automated tests passed.\n- TypeScript type checking passed.\n- ESLint completed with a non-blocking compatibility warning.\n- Production build completed successfully with a non-blocking Browserslist warning.\n\n## Scope\n\nUse existing test tools and fictional booking data. Do not modify booking rules or weaken existing test assertions.\n\n## Related Issue\n\n#1",
+        "state": "closed",
+        "user": {
+          "login": "Thecool01",
+          "name": "Thecool01",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/73880760?v=4",
+          "id": 73880760
+        },
+        "assignees": [
+          {
+            "login": "xlebur",
+            "name": "xlebur",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/153486796?v=4",
+            "id": 153486796
+          }
+        ],
+        "labels": [
+          {
+            "name": "testing",
+            "color": "fbca04",
+            "description": null
+          },
+          {
+            "name": "regression",
+            "color": "5319e7",
+            "description": null
+          }
+        ],
+        "milestone": null,
+        "state_reason": "completed",
+        "comments": 0,
+        "created_at": "2026-12-03T11:09:29Z",
+        "updated_at": "2026-12-03T11:38:44Z",
+        "closed_at": "2026-12-03T11:38:44Z",
+        "display_url": "https://github.com/Thecool01/software-week14-group-work/issues/4",
+        "display_title": "Add regression coverage for improved 121-minute duration feedback"
+      },
+      "url": "https://github.com/Thecool01/software-week14-group-work/issues/4",
+      "title": "Add regression coverage for improved 121-minute duration feedback",
+      "display_url": "https://github.com/Thecool01/software-week14-group-work/issues/4",
+      "display_title": "Add regression coverage for improved 121-minute duration feedback"
+    },
+    "isError": false
+  }
+}

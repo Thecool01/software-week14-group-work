@@ -1,0 +1,13 @@
+{
+  "command": "npm run typecheck",
+  "cwd": "C:\\Users\\ishni\\AppData\\Local\\Temp\\SmartCampus_Task09_Verification\\merged",
+  "started_at": "2026-12-03T17:11:08+0500",
+  "duration_seconds": 6.381,
+  "exit_code": 0,
+  "log": "typecheck.txt"
+}
+
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+

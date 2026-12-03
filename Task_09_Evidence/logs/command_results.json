@@ -1,0 +1,50 @@
+[
+  {
+    "command": "npm ci",
+    "cwd": "C:\\Users\\ishni\\AppData\\Local\\Temp\\SmartCampus_Task09_Verification\\merged",
+    "started_at": "2026-12-03T17:08:39+0500",
+    "duration_seconds": 125.404,
+    "exit_code": 0,
+    "log": "npm_ci.txt"
+  },
+  {
+    "command": "npm test",
+    "cwd": "C:\\Users\\ishni\\AppData\\Local\\Temp\\SmartCampus_Task09_Verification\\merged",
+    "started_at": "2026-12-03T17:10:45+0500",
+    "duration_seconds": 23.12,
+    "exit_code": 0,
+    "log": "npm_test.txt"
+  },
+  {
+    "command": "npm run typecheck",
+    "cwd": "C:\\Users\\ishni\\AppData\\Local\\Temp\\SmartCampus_Task09_Verification\\merged",
+    "started_at": "2026-12-03T17:11:08+0500",
+    "duration_seconds": 6.381,
+    "exit_code": 0,
+    "log": "typecheck.txt"
+  },
+  {
+    "command": "npm run lint",
+    "cwd": "C:\\Users\\ishni\\AppData\\Local\\Temp\\SmartCampus_Task09_Verification\\merged",
+    "started_at": "2026-12-03T17:11:14+0500",
+    "duration_seconds": 6.825,
+    "exit_code": 0,
+    "log": "lint.txt"
+  },
+  {
+    "command": "npm run build",
+    "cwd": "C:\\Users\\ishni\\AppData\\Local\\Temp\\SmartCampus_Task09_Verification\\merged",
+    "started_at": "2026-12-03T17:11:21+0500",
+    "duration_seconds": 11.868,
+    "exit_code": 0,
+    "log": "build.txt"
+  },
+  {
+    "command": "npm test -- src/lib/availability.duration-feedback.test.ts",
+    "cwd": "C:\\Users\\ishni\\AppData\\Local\\Temp\\SmartCampus_Task09_Verification\\merged",
+    "started_at": "2026-12-03T17:11:33+0500",
+    "duration_seconds": 4.79,
+    "exit_code": 0,
+    "log": "focused_regression.txt"
+  }
+]

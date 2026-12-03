@@ -1,0 +1,15 @@
+{
+  "command": "npm test -- src/lib/availability.duration-feedback.test.ts",
+  "cwd": "C:\\Users\\ishni\\AppData\\Local\\Temp\\SmartCampus_Task09_Verification\\merged",
+  "started_at": "2026-12-03T17:00:44+0500",
+  "duration_seconds": 3.37,
+  "exit_code": 1,
+  "log": "focused_regression.txt"
+}
+
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run src/lib/availability.duration-feedback.test.ts
+
+'vitest' is not recognized as an internal or external command,
+operable program or batch file.

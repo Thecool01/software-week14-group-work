@@ -1,0 +1,9 @@
+d9d3cc47a233f06255b669890828f88eb9fe52e6 2026-12-03T16:40:01+05:00 Merge pull request #1 from Thecool01/docs/agent-task
+8cd8b359991d63b00b14c085dac00e55acee871b 2026-12-03T16:38:37+05:00 Merge pull request #2 from Thecool01/fix/duration-feedback
+58304013c18529ceb7bb3f990628b01dbb59afb1 2026-12-03T16:23:32+05:00 Address review: document reason priority, readable test times (#4)
+85fed5eaab4e11863eac21881a6cf2dfd68b0af1 2026-12-03T16:20:20+05:00 docs: clarify issue references in agent task header
+cd79d4cc61f3bf11b286ea1653db3b929226c58a 2026-12-03T16:20:00+05:00 docs: use real issue numbers #3 and #4 in agent task
+d32224f258ffef3eca81a1e367a73906d0114b66 2026-12-03T16:02:32+05:00 docs: background-agent task design for Issue #2 (Task #08)
+aba2aa974624e027e5031595dc67afc644d1de56 2026-12-03T15:54:48+05:00 Add regression tests for 0/120/121-minute durations (#2)
+1675bdb252330a58200ef2a06d01b004f8444273 2026-12-03T15:54:48+05:00 Improve validation message for duration > 120 minutes (#1)
+72fbcd40de93d29a4b20afc794f757a0e56a6260 2026-12-03T15:46:49+05:00 first commit

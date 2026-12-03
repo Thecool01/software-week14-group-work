@@ -1,0 +1,260 @@
+{
+  "timestamp": "2026-12-03T12:07:21.459Z",
+  "browser": "158.0.8127.91",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "scenarios": [
+    {
+      "id": "T01",
+      "start": "14:00",
+      "duration": "0",
+      "blocked": false,
+      "expected": "INVALID_INTERVAL",
+      "observed": "INVALID_INTERVAL",
+      "message": "End time must be later than start time and within the same day (00:00–24:00).",
+      "status": "Availability Result\n\nValidation Error\n\nEnd time must be later than start time and within the same day (00:00–24:00).\n\nAvailability Boolean\nfalse\nStructured Reason Code\nINVALID_INTERVAL\n\nThis is a prototype — no booking is saved or confirmed.",
+      "bookingsUnchanged": true,
+      "screenshot": "T01_desktop.png",
+      "passed": true
+    },
+    {
+      "id": "T02",
+      "start": "14:00",
+      "duration": "120",
+      "blocked": false,
+      "expected": "AVAILABLE",
+      "observed": "AVAILABLE",
+      "message": "Room is available for the selected interval.",
+      "status": "Availability Result\n\nAvailable\n\nRoom is available for the selected interval.\n\nAvailability Boolean\ntrue\nStructured Reason Code\nAVAILABLE\n\nThis is a prototype — no booking is saved or confirmed.",
+      "bookingsUnchanged": true,
+      "screenshot": "T02_desktop.png",
+      "passed": true
+    },
+    {
+      "id": "T03",
+      "start": "14:00",
+      "duration": "121",
+      "blocked": false,
+      "expected": "DURATION_LIMIT",
+      "observed": "DURATION_LIMIT",
+      "message": "Booking cannot be longer than 120 minutes. You requested 121 minutes; shorten it by 1 minute.",
+      "status": "Availability Result\n\nValidation Error\n\nBooking cannot be longer than 120 minutes. You requested 121 minutes; shorten it by 1 minute.\n\nAvailability Boolean\nfalse\nStructured Reason Code\nDURATION_LIMIT\n\nThis is a prototype — no booking is saved or confirmed.",
+      "bookingsUnchanged": true,
+      "screenshot": "T03_desktop.png",
+      "passed": true
+    },
+    {
+      "id": "T04",
+      "start": "14:00",
+      "duration": "180",
+      "blocked": false,
+      "expected": "DURATION_LIMIT",
+      "observed": "DURATION_LIMIT",
+      "message": "Booking cannot be longer than 120 minutes. You requested 180 minutes; shorten it by 60 minutes.",
+      "status": "Availability Result\n\nValidation Error\n\nBooking cannot be longer than 120 minutes. You requested 180 minutes; shorten it by 60 minutes.\n\nAvailability Boolean\nfalse\nStructured Reason Code\nDURATION_LIMIT\n\nThis is a prototype — no booking is saved or confirmed.",
+      "bookingsUnchanged": true,
+      "screenshot": "T04_desktop.png",
+      "passed": true
+    },
+    {
+      "id": "T05",
+      "start": "13:30",
+      "duration": "60",
+      "blocked": false,
+      "expected": "OVERLAP",
+      "observed": "OVERLAP",
+      "message": "Overlaps existing booking: 13:00–14:00",
+      "status": "Availability Result\n\nUnavailable\n\nOverlaps existing booking: 13:00–14:00\n\nAvailability Boolean\nfalse\nStructured Reason Code\nOVERLAP\n\nThis is a prototype — no booking is saved or confirmed.",
+      "bookingsUnchanged": true,
+      "screenshot": "T05_desktop.png",
+      "passed": true
+    },
+    {
+      "id": "T06",
+      "start": "14:00",
+      "duration": "60",
+      "blocked": true,
+      "expected": "ROOM_BLOCKED",
+      "observed": "ROOM_BLOCKED",
+      "message": "Room is blocked.",
+      "status": "Availability Result\n\nUnavailable\n\nRoom is blocked.\n\nAvailability Boolean\nfalse\nStructured Reason Code\nROOM_BLOCKED\n\nThis is a prototype — no booking is saved or confirmed.",
+      "bookingsUnchanged": true,
+      "screenshot": "T06_desktop.png",
+      "passed": true
+    },
+    {
+      "id": "T07",
+      "start": "14:00",
+      "duration": "60",
+      "blocked": false,
+      "expected": "AVAILABLE",
+      "observed": "AVAILABLE",
+      "message": "Room is available for the selected interval.",
+      "status": "Availability Result\n\nAvailable\n\nRoom is available for the selected interval.\n\nAvailability Boolean\ntrue\nStructured Reason Code\nAVAILABLE\n\nThis is a prototype — no booking is saved or confirmed.",
+      "bookingsUnchanged": true,
+      "screenshot": "T07_desktop.png",
+      "passed": true
+    },
+    {
+      "id": "T08",
+      "start": "15:00",
+      "duration": "600",
+      "blocked": false,
+      "expected": "INVALID_INTERVAL",
+      "observed": "INVALID_INTERVAL",
+      "message": "End time must be later than start time and within the same day (00:00–24:00).",
+      "status": "Availability Result\n\nValidation Error\n\nEnd time must be later than start time and within the same day (00:00–24:00).\n\nAvailability Boolean\nfalse\nStructured Reason Code\nINVALID_INTERVAL\n\nThis is a prototype — no booking is saved or confirmed.",
+      "bookingsUnchanged": true,
+      "screenshot": "T08_desktop.png",
+      "passed": true
+    }
+  ],
+  "mobile": [
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "results": [
+        {
+          "id": "T01",
+          "reason": "INVALID_INTERVAL",
+          "noHorizontalOverflow": true
+        },
+        {
+          "id": "T02",
+          "reason": "AVAILABLE",
+          "noHorizontalOverflow": true
+        },
+        {
+          "id": "T03",
+          "reason": "DURATION_LIMIT",
+          "noHorizontalOverflow": true
+        },
+        {
+          "id": "T04",
+          "reason": "DURATION_LIMIT",
+          "noHorizontalOverflow": true
+        },
+        {
+          "id": "T05",
+          "reason": "OVERLAP",
+          "noHorizontalOverflow": true
+        },
+        {
+          "id": "T06",
+          "reason": "ROOM_BLOCKED",
+          "noHorizontalOverflow": true
+        },
+        {
+          "id": "T07",
+          "reason": "AVAILABLE",
+          "noHorizontalOverflow": true
+        },
+        {
+          "id": "T08",
+          "reason": "INVALID_INTERVAL",
+          "noHorizontalOverflow": true
+        }
+      ],
+      "tabToDuration": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 740
+      },
+      "results": [
+        {
+          "id": "T01",
+          "reason": "INVALID_INTERVAL",
+          "noHorizontalOverflow": true
+        },
+        {
+          "id": "T02",
+          "reason": "AVAILABLE",
+          "noHorizontalOverflow": true
+        },
+        {
+          "id": "T03",
+          "reason": "DURATION_LIMIT",
+          "noHorizontalOverflow": true
+        },
+        {
+          "id": "T04",
+          "reason": "DURATION_LIMIT",
+          "noHorizontalOverflow": true
+        },
+        {
+          "id": "T05",
+          "reason": "OVERLAP",
+          "noHorizontalOverflow": true
+        },
+        {
+          "id": "T06",
+          "reason": "ROOM_BLOCKED",
+          "noHorizontalOverflow": true
+        },
+        {
+          "id": "T07",
+          "reason": "AVAILABLE",
+          "noHorizontalOverflow": true
+        },
+        {
+          "id": "T08",
+          "reason": "INVALID_INTERVAL",
+          "noHorizontalOverflow": true
+        }
+      ],
+      "tabToDuration": true
+    }
+  ],
+  "github": [
+    {
+      "name": "github_pr1",
+      "url": "https://github.com/Thecool01/software-week14-group-work/pull/1",
+      "title": "Task #08: background-agent task design for Issue #2 (agent-task.md) by Mark6374 · Pull Request #1 · Thecool01/software-week14-group-work · GitHub",
+      "captured": true
+    },
+    {
+      "name": "github_pr2",
+      "url": "https://github.com/Thecool01/software-week14-group-work/pull/2",
+      "title": "Fix/duration feedback by xlebur · Pull Request #2 · Thecool01/software-week14-group-work · GitHub",
+      "captured": true
+    },
+    {
+      "name": "github_pr2",
+      "url": "https://github.com/Thecool01/software-week14-group-work/pull/2",
+      "captured": false,
+      "error": "Error: locator.scrollIntoViewIfNeeded: Error: strict mode violation: locator('#pullrequestreview-6168914081') resolved to 2 elements:\n    1) <div id=\"pullrequestreview-6168914081\" data-gid=\"PRR_kwDOWFWXbs8AAAABb7IooQ\" data-url=\"/Thecool01/software-week14-group-work/pull/2/partials/reviews/6168914081\" class=\"js-comment js-updatable-content js-socket-channel js-targetable-element js-minimize-container\" data-channel=\"eyJjIjoicHVsbF9yZXF1ZXN0X3Jldmlldzo2MTY4OTE0MDgxIiwidCI6MTc5NjI5OTY2MX0=--7767db7e8e50c0faac84143a5c3f53b7b1a71b3e4c9699630bc2bd1dae9ab6fc\">…</div> aka locator('#pullrequestreview-6168914081').first()\n    2) <div id=\"pullrequestreview-6168914081\" class=\"timeline-comment-group js-minimizable-comment-group js-targetable-element my-0 comment previewable-edit js-task-list-container js-comment timeline-comment--caret timeline-comment--caret-nw timeline-comment tmp-ml-n3 unminimized-comment\">…</div> aka getByText('Mark6374 left a comment Copy link Copy Markdown Collaborator There was a').nth(1)\n\nCall log:\n\u001b[2m  - waiting for locator('#pullrequestreview-6168914081')\u001b[22m\n"
+    },
+    {
+      "name": "github_issue3",
+      "url": "https://github.com/Thecool01/software-week14-group-work/issues/3",
+      "title": "Improve validation feedback for booking durations exceeding 120 minutes · Issue #3 · Thecool01/software-week14-group-work · GitHub",
+      "captured": true
+    },
+    {
+      "name": "github_issue4",
+      "url": "https://github.com/Thecool01/software-week14-group-work/issues/4",
+      "title": "Add regression coverage for improved 121-minute duration feedback · Issue #4 · Thecool01/software-week14-group-work · GitHub",
+      "captured": true
+    },
+    {
+      "name": "github_history",
+      "url": "https://github.com/Thecool01/software-week14-group-work/commits/main/",
+      "title": "Commits · Thecool01/software-week14-group-work · GitHub",
+      "captured": true
+    }
+  ],
+  "bookingsBefore": "Faculty Meeting\n\nDr. Chen\n\n09:00–10:00\n\nWorkshop\n\nCS Club\n\n13:00–14:00\n\nReview Session\n\nStudy Group\n\n17:00–18:00",
+  "bookingsAfter": "Faculty Meeting\n\nDr. Chen\n\n09:00–10:00\n\nWorkshop\n\nCS Club\n\n13:00–14:00\n\nReview Session\n\nStudy Group\n\n17:00–18:00",
+  "campus": {
+    "filtersAndSelectionRetained": true,
+    "explanationOpened": true,
+    "defaultAfterReload": true
+  },
+  "pageErrors": []
+}

@@ -1,0 +1,24 @@
+{
+  "command": "npm ci",
+  "cwd": "C:\\Users\\ishni\\AppData\\Local\\Temp\\SmartCampus_Task09_Verification\\merged",
+  "started_at": "2026-12-03T17:08:39+0500",
+  "duration_seconds": 125.404,
+  "exit_code": 0,
+  "log": "npm_ci.txt"
+}
+
+
+added 360 packages, and audited 361 packages in 2m
+
+83 packages are looking for funding
+  run `npm fund` for details
+
+25 vulnerabilities (2 low, 7 moderate, 13 high, 3 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.

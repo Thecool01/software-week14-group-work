@@ -1,0 +1,39 @@
+{
+  "command": "npm test",
+  "cwd": "C:\\Users\\ishni\\AppData\\Local\\Temp\\SmartCampus_Task09_Verification\\merged",
+  "started_at": "2026-12-03T17:10:45+0500",
+  "duration_seconds": 23.12,
+  "exit_code": 0,
+  "log": "npm_test.txt"
+}
+
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 C:/Users/ishni/AppData/Local/Temp/SmartCampus_Task09_Verification/merged
+
+ ✓ src/lib/availability.test.ts (17 tests) 42ms
+ ✓ src/lib/roomBooking.integration.test.ts (8 tests) 22ms
+ ✓ src/lib/roomFilter.test.ts (14 tests) 33ms
+ ✓ src/lib/availabilityExplanation.test.ts (16 tests) 62ms
+ ✓ src/lib/commonAvailability.comparison.test.ts (8 tests) 24ms
+ ✓ src/lib/commonAvailability.test.ts (31 tests) 37ms
+ ✓ src/lib/availability.duration-feedback.test.ts (8 tests) 55ms
+ ✓ src/lib/bookingInput.test.ts (3 tests) 16ms
+ ✓ src/lib/availability.invalid-input.test.ts (3 tests) 12ms
+ ✓ src/lib/time.test.ts (4 tests) 13ms
+ ✓ src/App.test.tsx (4 tests) 1350ms
+   ✓ App UI behavior > switching from A101 to B220 at the same time changes the result to Unavailable 800ms
+ ✓ src/lib/availabilityExplanation.ui.test.tsx (4 tests) 1414ms
+   ✓ Task 05 – UI does not change deterministic decisions > T12: explaining an available room does not change Available 620ms
+   ✓ Task 05 – UI does not change deterministic decisions > T13: explaining an overlapping slot does not change Unavailable 455ms
+ ✓ src/components/CommonContractChecker.test.tsx (9 tests) 2071ms
+   ✓ Common Contract Checker UI > defaults to Campus Checker and retains its selection, filters, times, and mock explanation 1127ms
+
+ Test Files  13 passed (13)
+      Tests  129 passed (129)
+   Start at  17:10:52
+   Duration  15.66s (transform 2.98s, setup 0ms, collect 11.33s, tests 5.15s, environment 13.34s, prepare 19.46s)
+

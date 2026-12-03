@@ -1,0 +1,8 @@
+{
+  "node_executable": "C:\\Users\\ishni\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+  "node_version": "v24.22.3",
+  "npm_cli": "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+  "npm_version": "11.8.0",
+  "invocation": "node_executable npm_cli <arguments after npm>",
+  "dependency_versions_modified": false
+}

@@ -1,0 +1,5 @@
+ docs/agent-task.md                             | 83 ++++++++++++++++++++++++
+ src/components/CommonContractChecker.test.tsx  |  7 +-
+ src/lib/availability.duration-feedback.test.ts | 88 ++++++++++++++++++++++++++
+ src/lib/availability.ts                        | 12 +++-
+ 4 files changed, 186 insertions(+), 4 deletions(-)

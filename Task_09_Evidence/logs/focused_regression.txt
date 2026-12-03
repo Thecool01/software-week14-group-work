@@ -1,0 +1,23 @@
+{
+  "command": "npm test -- src/lib/availability.duration-feedback.test.ts",
+  "cwd": "C:\\Users\\ishni\\AppData\\Local\\Temp\\SmartCampus_Task09_Verification\\merged",
+  "started_at": "2026-12-03T17:11:33+0500",
+  "duration_seconds": 4.79,
+  "exit_code": 0,
+  "log": "focused_regression.txt"
+}
+
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run src/lib/availability.duration-feedback.test.ts
+
+
+ RUN  v2.1.9 C:/Users/ishni/AppData/Local/Temp/SmartCampus_Task09_Verification/merged
+
+ ✓ src/lib/availability.duration-feedback.test.ts (8 tests) 16ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  17:11:35
+   Duration  2.68s (transform 234ms, setup 0ms, collect 290ms, tests 16ms, environment 1ms, prepare 540ms)
+

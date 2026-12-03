@@ -1,0 +1,7 @@
+Mark6374 approved these changes 
+View reviewed changes
+Mark6374
+left a comment
+Collaborator
+
+Re-checked 5830401: all four points are addressed. Closes #3 / Closes #4 are correct and the PR is linked to both issues; the new test documents the reason priority for combined errors; hm() makes the cases readable; the follow-up for availabilityExplanation.ts:115 is fine as a separate issue. Production code is unchanged since my first review. npm test 129/129, typecheck, lint and build pass. Minor note: with the new combined-errors test, the file against the old availability.ts now gives 4 failed / 4 passed (the description still says 3 / 4), not blocking. Approving.

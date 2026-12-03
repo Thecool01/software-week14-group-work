@@ -1,0 +1,373 @@
+PAGE 1
+Software Engineering
+Lesson #13 - Lecture
+PAGE 2
+Lesson #13 - Lecture
+PAGE 3
+Your KBTU 202609 Software Engineering 
+class information is updating …
+Lesson #13 update is in progress
+This will take around 2 hours to complete
+Please, don’t turn off your head
+PAGE 4
+Software Engineering
+Part II. The Modern Software Developer
+PAGE 5
+Background Agents (full review)
+Agenda: Lesson #13 - Software Engineering - Lecture
+PAGE 6
+Part II. The Modern Software Developer
+#include<iostream>
+Using namespace std;
+int main()
+{
+cout << “Background Agents” << endl;
+return 0;
+}
+PAGE 7
+Background Agents
+Agenda: Lesson #13 - Software Engineering - Lecture
+
+PAGE 8
+Part II
+1. Foundations
+…
+1. Setup
+…
+1. Quality
+…
+1. Scale
+Background Agents
+…
+The Modern Software Developer
+
+PAGE 9
+It’s that simple User interacts with coding agent client 
+(windsurf, cursor, claude code) and runs a 
+loop with an underlying LLM. 
+Sometimes the LLM issues tool calls which 
+the client executes (off-LLM).
+PAGE 10
+1. Background
+Agents
+
+PAGE 11
+Background Coding Agent Workflows
+What is it?
+A background coding agent workflow is an asynchronous 
+software development process where an autonomous AI agent 
+writes, tests, and refactors code in a remote cloud environment while 
+you work on other tasks.
+Recap
+PAGE 12
+Background Coding Agent Workflows
+What is it?
+Recap
+PAGE 13
+Background Coding Agent Workflows
+What is it?
+Recap
+PAGE 14
+Background Coding Agent Workflows
+How It Differs From In-Editor Assistants
+Feature In-Editor / Inline Agents (e.g., GitHub Copilot, 
+Cursor Chat)
+Background Coding Agents (e.g., Cursor Cloud Agents, 
+GitHub Copilot Coding Agent, Devin)
+Where it runs Locally on your machine and inside your open IDE In a remote, sandboxed cloud virtual machine (VM) or 
+container
+Developer 
+attention
+Requires active supervision and real-time steering Asynchronous; runs out of sight while you meet, code 
+elsewhere, or sleep
+Resource usage Uses your local CPU, memory, and open ports Uses remote cloud infrastructure
+Deliverable Changes directly applied to your active workspace 
+files
+A dedicated git branch, commit evidence, or a reviewable pull 
+request
+Recap
+PAGE 15
+Why
+Background Coding Agent Workflows
+● Progression of coding agent capabilities
+○ Tab complete (2021)
+■ ~15% efficiency gains
+○ Synchronous single-task completion (2024)
+■ ~25-35% efficiency gains
+○ Background multi-task completion (2026+)
+■ Unlock: 2x+ efficiency gains
+Recap
+PAGE 16
+● Spawning multiple concurrent tasks in asynchronous contexts -> 
+massive parallelism
+○ We’ve already seen this in agentic code review
+Why
+Background Agents
+
+PAGE 17
+A background agent is an AI agent that executes multi-step tasks 
+asynchronously outside a live, interactive session - typically on 
+remote cloud infrastructure - and returns a finished result (such as a 
+pull request, diff, or report) for review. 
+Instead of steering the AI turn by turn on your local machine, you 
+delegate a goal or trigger a run from an event or schedule, then 
+check back later.
+Background Agents
+What is background agent?
+
+PAGE 18
+Background agents run in their own development environment in 
+the cloud, with a full toolchain, test suite, and access to internal 
+systems, completely decoupled from your device. Kick them off from 
+your laptop and check the results from your phone. Trigger them 
+from a PR, a Slack thread, a Linear ticket, or a webhook.
+Background Agents
+What is background agent?
+
+PAGE 19
+Background agents change the engineering operating model. 
+Instead of humans initiating every task, agents respond to events 
+autonomously. When a CVE is published, agents scan your repos and 
+open a PR. When a dependency is flagged, agents generate patches.
+The destination? A software factory, where fleets of agents 
+transform the entire SDLC.
+Background Agents
+What is background agent?
+
+PAGE 20
+
+PAGE 21
+
+PAGE 22
+Background Agents
+https://background-agents.com
+PAGE 23
+● No more dependency setup mess (“works on my machine”)
+● Everything is reproducible and controllable
+● Testing handled on dedicated instances
+● “Infinitely” parallelizable
+Background Agents
+End of Localhost
+
+PAGE 24
+
+PAGE 25
+Background Agents
+PAGE 26
+● System that can take a task, spin up a production-like 
+development environment, execute the full workflow end-to-
+end, and return a pull request
+Background Agents
+Roll Your Own Background Agent 
+Platform
+
+PAGE 27
+● Become a popular trend among many companies 
+○ Shipping 1000+ PRs/week fully autonomously
+Background Agents
+Roll Your Own Background Agent 
+Platform
+
+PAGE 28
+● Components
+○ Ephemeral, reproducible dev environment
+○ Access to full codebase, services, build system, 
+documentation, code search, logs, metrics, and often 
+production-derived (read-only) data
+○ Building, linting, running tests, pushing changes are 
+handled implicitly
+Background Agents
+Roll Your Own Background Agent 
+Platform
+
+PAGE 29
+● Key to massive agentic parallelism
+Background Agents
+Roll Your Own Background Agent 
+Platform
+
+PAGE 30
+
+PAGE 31
+
+PAGE 32
+Coder is a self-hosted platform that runs cloud development 
+environments and AI coding agents on your own cloud or on-
+premises infrastructure
+Background Agents
+Sandbox Providers
+
+PAGE 33
+Background Agents
+https://coder.com
+
+PAGE 34
+Vercel Sandbox is an AI sandbox that runs untrusted or 
+agent-generated code in isolated Linux microVMs. Use it to execute 
+code, run coding agents, persist state with Drives, and control 
+network access.
+Background Agents
+Sandbox Providers
+
+PAGE 35
+Use sandboxes to:
+Run untrusted code safely: Execute AI agent output, user 
+uploads, or third-party scripts without exposing your production 
+systems.
+Background Agents
+Sandbox Providers
+
+PAGE 36
+Use sandboxes to:
+Give agents a Linux workspace: Run coding agents where they 
+can edit files, install packages, execute shell commands, and expose 
+previews.
+Background Agents
+Sandbox Providers
+
+PAGE 37
+Use sandboxes to:
+Control network access and credentials: Restrict outbound 
+traffic and request credentials that Vercel sets up from your project's 
+or team's configuration.
+Background Agents
+Sandbox Providers
+
+PAGE 38
+Use sandboxes to:
+Test applications in isolation: Preview how user-submitted or 
+agent-generated code behaves with access to logs, file edits, and live 
+previews.
+Background Agents
+Sandbox Providers
+
+PAGE 39
+Background Agents
+https://vercel.com/sandbox  
+
+PAGE 40
+Daytona most commonly refers to a cloud infrastructure 
+platform that provides isolated, fast-starting sandbox environments 
+for running AI-generated code and AI agents, though the name is also 
+well known for Daytona Beach, Florida, major auto races like the 
+Daytona 500, and the Rolex Cosmograph Daytona watch.
+Background Agents
+Sandbox Providers
+
+PAGE 41
+Background Agents
+https://www.daytona.io  
+PAGE 42
+E2B (short for "Execute to Build") is an open-source cloud 
+runtime and sandbox platform that gives AI agents isolated virtual 
+machines to safely run code, use shells, manage files, and interact 
+with desktops. Each sandbox runs as a lightweight Firecracker 
+microVM that starts quickly and isolates untrusted or AI-generated 
+code from host systems and other sessions.
+Background Agents
+Sandbox Providers
+
+PAGE 43
+Background Agents
+https://e2b.dev/  
+PAGE 44
+Modal is a serverless cloud infrastructure platform designed for 
+running, training, and scaling production AI applications. It allows 
+developers and AI teams to run code, deploy models, and manage 
+GPU resources without handling underlying server orchestration or 
+infrastructure setup.
+Background Agents
+Sandbox Providers
+
+PAGE 45
+Background Agents
+https://modal.com 
+PAGE 46
+Architecture of a Slackbot
+
+PAGE 47
+Multi-agent patterns are reusable architectural designs that 
+define how multiple autonomous AI agents - along with tools, 
+memory, and humans - divide work, communicate, and coordinate to 
+solve complex problems. Instead of relying on one overloaded agent, 
+these patterns structure control, task routing, context boundaries, 
+and failure handling across specialized agents.
+Background Agents
+What are Multi-Agent Patterns?
+
+PAGE 48
+Background Agents
+
+PAGE 49
+Use-cases
+● Users report the app exits after one message instead of staying 
+connected. Spawn 5 agent teammates to investigate different 
+hypotheses. Have them talk to each other to try to disprove each 
+other's theories, like a scientific debate. Update the findings doc 
+with whatever consensus emerges.
+Background Agents
+Agent teams
+
+PAGE 50
+Use-cases
+● Create an agent team to review PR #142. Spawn three reviewers:
+1) One focused on security implications 
+2) One checking performance impact 
+3) One validating test coverage. Have them each review and 
+report findings.
+Background Agents
+Agent teams
+
+PAGE 51
+
+PAGE 52
+Background Agents
+Agent teams
+
+PAGE 53
+
+PAGE 54
+Background Agents
+Generator-verifier
+
+PAGE 55
+Background Agents
+Primary 
+Model with 
+Smart 
+Friend
+
+PAGE 56
+● Delegation & multi-threading
+Background Agents
+Meta skills for multi-agent orchestration
+
+PAGE 57
+● Planning, scoping, architecting
+○ Keep control and context on tasks  
+○ Spend time deciding complexity of tasks to be done before 
+starting
+○ Planning windows + quick task windows
+Background Agents
+Meta skills for multi-agent orchestration
+
+PAGE 58
+● Code/plan reading
+○ Code review is the new bottleneck
+Background Agents
+Meta skills for multi-agent orchestration
+
+PAGE 59
+● Build up to multi-agent (scale your agent count iteratively)
+Background Agents
+Meta skills for multi-agent orchestration
+
+PAGE 60
+
+PAGE 61
+Software Engineering
+Lesson 14: Building an AI-Native Team
+
+PAGE 62
+Agenda: Lesson #13 - Software Engineering - Lecture
+Q & A
