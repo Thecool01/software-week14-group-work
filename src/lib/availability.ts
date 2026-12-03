@@ -39,9 +39,15 @@ export function checkAvailability(
     reasons.push('Start time must be after the current time.');
   }
 
-  // AC2: max duration
-  if (end - start > MAX_BOOKING_MINUTES) {
-    reasons.push(`Booking cannot be longer than ${MAX_BOOKING_MINUTES} minutes.`);
+  // AC2: max duration. Keep the "Booking cannot be longer" prefix:
+  // getExplanationReasonCode() maps it to DURATION_LIMIT.
+  const duration = end - start;
+  if (duration > MAX_BOOKING_MINUTES) {
+    const excess = duration - MAX_BOOKING_MINUTES;
+    reasons.push(
+      `Booking cannot be longer than ${MAX_BOOKING_MINUTES} minutes. ` +
+        `You requested ${duration} minutes; shorten it by ${excess} minute${excess === 1 ? '' : 's'}.`
+    );
   }
 
   // AC3: room blocked

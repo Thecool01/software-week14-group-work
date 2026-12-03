@@ -52,7 +52,12 @@ describe('Common Contract Checker UI', () => {
     expectResult('Unavailable', false, 'OVERLAP', /Overlaps existing booking: 13:00–14:00/);
     change('Start Time', '15:00');
     change('Duration in minutes', '121');
-    expectResult('Validation Error', false, 'DURATION_LIMIT', 'Booking cannot be longer than 120 minutes.');
+    expectResult(
+      'Validation Error',
+      false,
+      'DURATION_LIMIT',
+      'Booking cannot be longer than 120 minutes. You requested 121 minutes; shorten it by 1 minute.'
+    );
     change('Duration in minutes', '0');
     expectResult('Validation Error', false, 'INVALID_INTERVAL', /End time must be later/);
     change('Duration in minutes', '60');
