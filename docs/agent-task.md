@@ -1,8 +1,8 @@
 # Task #08 - Background-agent task for Issue #4 (design only)
 
 > Author: Mark Yeriskin (role C). This is a hypothetical task card: no background agent is run
-> and no paid agent access is used. Issue numbers assume the team creates Issue #3 (better feedback
-> for duration > 120) and Issue #4 (regression test for 121 minutes) as in the practice slides.
+> and no paid agent access is used. Issues in the team repo: #3 (better feedback for duration > 120)
+> and #4 (regression test for 121 minutes); the change itself is PR #2.
 
 ## 1. Task card (what the agent receives)
 
